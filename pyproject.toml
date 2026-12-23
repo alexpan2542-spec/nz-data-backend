@@ -1,0 +1,16 @@
+[project]
+name = "nz-data-backend"
+version = "0.1.0"
+description = "One API for all of Alex's NZ open-data apps (schools & suburbs, KiwiTrail, ...)."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

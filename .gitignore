@@ -1,0 +1,20 @@
+# Data downloads (re-download with the import scripts)
+data/
+
+# Secrets
+.env
+
+# Personal notes (local only)
+CLAUDE.md
+
+# Tools
+.DS_Store
+__pycache__/
+.venv/
+
+# Editors and caches
+.idea/
+.vscode/
+.pytest_cache/
+.ruff_cache/
+INTERVIEW-QUESTIONS.md
