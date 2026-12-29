@@ -207,6 +207,19 @@ def get_items(client, **params) -> dict:
     return response.json()
 
 
+def has_photo(item: dict) -> bool:
+    url = item["thumbnail_url"]
+    return url is not None and "/no-photo/" not in url
+
+
+def photos_first(items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split the list into its two groups, and check that every item with a card
+    photo comes before every item without one."""
+    flags = [has_photo(i) for i in items]
+    assert flags == sorted(flags, reverse=True), "an item without a photo came first"
+    return [i for i in items if has_photo(i)], [i for i in items if not has_photo(i)]
+
+
 @pytest.mark.needs_data
 def test_items_in_a_circle_nearest_first(client, db):
     page = get_items(client, radius_km=10, **WHAKAPAPA)
@@ -214,9 +227,10 @@ def test_items_in_a_circle_nearest_first(client, db):
     assert "Tongariro Alpine Crossing" in [i["name"] for i in page["items"]]
     # the distance only sorts: it is not sent
     assert all("distance_m" not in i for i in page["items"])
-    # nearest first: the same order as the database's distances
-    expected = db_order(db, WHAKAPAPA, [(i["type"], i["id"]) for i in page["items"]])
-    assert [(i["type"], i["id"]) for i in page["items"]] == expected
+    # photos first; inside each group, nearest first (the database's distances)
+    for group in photos_first(page["items"]):
+        expected = db_order(db, WHAKAPAPA, [(i["type"], i["id"]) for i in group])
+        assert [(i["type"], i["id"]) for i in group] == expected
 
 
 @pytest.mark.needs_data
@@ -224,9 +238,21 @@ def test_items_in_a_bbox(client):
     bbox = "175.5,-39.3,175.8,-39.0"
     page = get_items(client, bbox=bbox)
     assert page["total"] > 0
-    # sorted by name when there is no point
-    item_names = [i["name"] for i in page["items"]]
-    assert item_names == sorted(item_names)
+    # photos first; inside each group, by name when there is no point
+    for group in photos_first(page["items"]):
+        item_names = [i["name"] for i in group]
+        assert item_names == sorted(item_names)
+
+
+@pytest.mark.needs_data
+def test_items_without_a_photo_come_last(client):
+    # All of NZ has both kinds (631 items have no card photo)
+    nz = "166,-47.5,179,-34"
+    total = get_items(client, bbox=nz, page_size=1)["total"]
+    last_page = get_items(client, bbox=nz, page_size=100, page=(total + 99) // 100)
+    first_page = get_items(client, bbox=nz, page_size=100)
+    assert all(has_photo(i) for i in first_page["items"])
+    assert not has_photo(last_page["items"][-1])
 
 
 @pytest.mark.needs_data

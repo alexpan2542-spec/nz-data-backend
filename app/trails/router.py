@@ -210,8 +210,9 @@ def list_items(
     (for the result panel and its page buttons).
 
     The area is either `bbox`, or `radius_km` around `lat`/`lng` (e.g. 10 km around a
-    peak picked in the search). With `lat`/`lng`, the nearest come first; without,
-    they are sorted by name. `types` can be repeated:
+    peak picked in the search). Items with a card photo come first, items without
+    one last. Inside each group: with `lat`/`lng`, the nearest first; without, by
+    name. `types` can be repeated:
     `?types=track&types=hut`. The filters (grade, time, length, bookable huts,
     campsite category) are the same as on `/markers`.
     """  # fmt: skip

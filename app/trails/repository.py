@@ -285,20 +285,30 @@ def filters_sql(filters: ItemFilters) -> tuple[str, dict]:
 def items_in_area(
     db: Session, area_sql: str, params: dict, limit: int, offset: int
 ) -> list[RowMapping]:
-    """One page of tracks, huts and campsites in the area: nearest first when the
-    request has a point, otherwise by name."""
+    """One page of tracks, huts and campsites in the area. Items with a card photo
+    come first, items without one last (2026-12-29). Inside each group: nearest
+    first when the request has a point, otherwise by name."""
+    # The inner query works out each item's card photo and distance, so the outer
+    # one can sort by them (ORDER BY cannot use a column alias inside an expression).
     sql = f"""
-        SELECT s.type, s.ref_id AS id, {ITEM_KEY}, s.name, s.context AS region,
-               ST_Y(s.point) AS lat, ST_X(s.point) AS lng,
-               t.difficulty, t.completion_time,
-               {THUMBNAIL}
-        {ITEMS_FROM} {area_sql}
-        -- nearest first (for a track: its nearest point); no point = by name.
-        -- Only sorts: the distance is not sent (it was from the map's middle,
-        -- not from the user, so "km away" misled)
-        ORDER BY ST_Distance(COALESCE(t.geom, s.point)::geography, p.here::geography)
-                 NULLS LAST,
-                 s.name, s.type, s.ref_id
+        SELECT type, id, key, name, region, lat, lng, difficulty, completion_time,
+               thumbnail_url
+        FROM (
+            SELECT s.type, s.ref_id AS id, {ITEM_KEY}, s.name, s.context AS region,
+                   ST_Y(s.point) AS lat, ST_X(s.point) AS lng,
+                   t.difficulty, t.completion_time,
+                   {THUMBNAIL},
+                   -- for a track: its nearest point. Only sorts: the distance is
+                   -- not sent (it was from the map's middle, not from the user,
+                   -- so "km away" misled)
+                   ST_Distance(COALESCE(t.geom, s.point)::geography,
+                               p.here::geography) AS distance_m
+            {ITEMS_FROM} {area_sql}
+        ) i
+        -- No photo = NULL, or DOC's grey "no photo" picture (migration 023)
+        ORDER BY (thumbnail_url IS NULL OR thumbnail_url LIKE '%/no-photo/%'),
+                 distance_m NULLS LAST,  -- no point = by name
+                 name, type, id
         LIMIT :limit OFFSET :offset
     """
     rows = db.execute(text(sql), {**params, "limit": limit, "offset": offset})
