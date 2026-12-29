@@ -1,10 +1,35 @@
 # nz-data-backend
 
-One FastAPI backend and one PostgreSQL + PostGIS database (`nzgeo`) for several
-New Zealand open-data apps:
+One API and one PostgreSQL + PostGIS database for my New Zealand open-data apps.
 
-- **NZ Schools & Suburbs**: schools, school zones, suburb facts and rent (in progress)
-- **KiwiTrail**: tracks, huts and campsites (moving here later)
+[![CI](https://github.com/alexpan2542-spec/nz-data-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/alexpan2542-spec/nz-data-backend/actions/workflows/ci.yml)
+
+| App | Live | Frontend repo |
+|---|---|---|
+| **KiwiTrail**: tracks, huts and campsites | https://kiwitrail.vercel.app | [kiwitrail-frontend](https://github.com/alexpan2542-spec/kiwitrail-frontend) |
+| **NZ Schools & Suburbs**: schools, zones, rent and suburb facts | https://nz-schools-suburbs.vercel.app | [nz-schools-suburbs](https://github.com/alexpan2542-spec/nz-schools-suburbs) |
+
+**API:** https://api.kiwitrail.com (health check: [`/api/health`](https://api.kiwitrail.com/api/health))
+
+## What's inside
+
+- **FastAPI** (Python 3.15) with Pydantic models, one package per topic
+  (`schools`, `areas`, `search`, `trails`, `auth`, `marks`, `comments`, `history`).
+- **PostgreSQL 18 + PostGIS:** spatial queries (what's in the map view, which zone a
+  point is in), `pg_trgm` for typo-tolerant search, plain SQL through SQLAlchemy `text()`.
+- **Migrations** as numbered SQL files (`db/migrations/`), applied by a small runner.
+- **ETL scripts** (`etl/`) that import open government data: Stats NZ census and
+  boundaries, MBIE rents, Ministry of Education schools and zones, NZQA, ERO, DOC,
+  LINZ and OpenStreetMap.
+- **Sign in with Google**, shared by both apps: Google's ID token is checked on the
+  server, then an httpOnly session cookie (only a hash of it is stored).
+- **Tests:** about 390 pytest tests. CI (GitHub Actions) runs ruff, applies every
+  migration to a fresh PostGIS, runs the tests that need no imported data, and builds
+  the Docker image.
+- **Deploy:** Docker Compose on a DigitalOcean Droplet: Caddy (automatic HTTPS) →
+  API → PostGIS, with daily database backups. See [Server](#server-digitalocean-droplet).
+
+How it was built, step by step, with the decisions and why: [docs/PLAN.md](docs/PLAN.md).
 
 ## Layout
 
@@ -83,3 +108,7 @@ ssh root@<droplet> 'cd /opt/nz-data && docker compose -f docker-compose.yml -f d
 The server's `.env` (database password, Google client IDs) lives only on the server.
 Daily database backups: `/opt/nz-data/backups` (7 days), see `deploy/backup.sh`.
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). Imported data keeps its source's
+licence (mostly CC BY 4.0; OpenStreetMap: ODbL); each app's README lists its sources.
