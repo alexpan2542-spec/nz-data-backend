@@ -65,3 +65,21 @@ pg_restore -h localhost -p 5433 -U nzgeo -d nzgeo --clean --if-exists --no-owner
 
 One error is expected and harmless: `cannot drop extension postgis because other
 objects depend on it` (the PostGIS image also installs `postgis_topology`).
+
+## Server (DigitalOcean Droplet)
+
+Live at `https://api.kiwitrail.com`. Caddy (HTTPS) → API → PostGIS, all in Docker
+in `/opt/nz-data`. One-time setup of a fresh Ubuntu 24.04 Droplet:
+`ssh root@<droplet> 'bash -s' < deploy/server-setup.sh`.
+
+Deploy a new version (by hand, until CD):
+
+```bash
+rsync -az --delete --exclude __pycache__ Dockerfile .dockerignore docker-compose.yml \
+    docker-compose.prod.yml requirements.txt app db deploy root@<droplet>:/opt/nz-data/
+ssh root@<droplet> 'cd /opt/nz-data && docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build'
+```
+
+The server's `.env` (database password, Google client IDs) lives only on the server.
+Daily database backups: `/opt/nz-data/backups` (7 days), see `deploy/backup.sh`.
+

@@ -1,0 +1,26 @@
+# Extra settings for the Droplet, on top of docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Adds Caddy (HTTPS on ports 80/443, deploy/Caddyfile) in front of the API.
+# The API (8080) and the database (5433) stay on 127.0.0.1: only Caddy is public.
+# To reach the database from the Mac, use an SSH tunnel:
+#   ssh -L 5433:127.0.0.1:5433 root@<droplet>
+
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # the certificates: keep them, or Let's Encrypt limits us
+      - caddy_config:/config
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

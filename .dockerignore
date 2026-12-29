@@ -16,3 +16,5 @@ tests/
 etl/
 docs/
 *.md
+deploy/
+docker-compose*.yml

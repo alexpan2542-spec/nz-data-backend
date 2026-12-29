@@ -42,6 +42,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
 
   migrate:
     build: .
@@ -55,6 +56,7 @@ services:
 
   api:
     image: nz-data-api
+    pull_policy: never  # built by the migrate service, never downloaded
     environment: *api-env
     depends_on:
       migrate:

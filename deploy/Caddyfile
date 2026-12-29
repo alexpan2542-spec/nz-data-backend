@@ -1,0 +1,13 @@
+# The web server in front of the API on the Droplet (docker-compose.prod.yml).
+# Caddy gets and renews the HTTPS certificate by itself (Let's Encrypt).
+# Cloudflare sits in front (proxied DNS): set Cloudflare's SSL mode to
+# "Full (strict)", so the Cloudflare → Droplet part is HTTPS too.
+
+api.kiwitrail.com {
+	encode zstd gzip
+	reverse_proxy api:8000
+	log {
+		output stdout
+		format console
+	}
+}
