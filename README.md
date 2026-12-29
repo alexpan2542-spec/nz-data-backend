@@ -7,7 +7,7 @@ One API and one PostgreSQL + PostGIS database for my New Zealand open-data apps.
 | App | Live | Frontend repo |
 |---|---|---|
 | **KiwiTrail**: tracks, huts and campsites | https://kiwitrail.vercel.app | [kiwitrail-frontend](https://github.com/alexpan2542-spec/kiwitrail-frontend) |
-| **NZ Schools & Suburbs**: schools, zones, rent and suburb facts | https://nz-schools-suburbs.vercel.app | [nz-schools-suburbs](https://github.com/alexpan2542-spec/nz-schools-suburbs) |
+| **NZ Schools & Suburbs**: schools, zones, rent and suburb facts | https://alexpan-nz.vercel.app/schools-suburbs | [nz-schools-suburbs](https://github.com/alexpan2542-spec/nz-schools-suburbs) |
 
 **API:** https://api.kiwitrail.com (health check: [`/api/health`](https://api.kiwitrail.com/api/health))
 
