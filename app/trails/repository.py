@@ -220,11 +220,14 @@ ITEMS_FROM = """
 # The item's stable key (migration 015): it survives a rebuild, the id doesn't
 ITEM_KEY_SQL = "trail_item_key(s.type, t.source_page_url, COALESCE(h.asset_id, c.asset_id))"
 ITEM_KEY = f"{ITEM_KEY_SQL} AS key"
-# The card's photo (migration 020): DOC's thumbnail, or an external photo where DOC
-# has none
+# The card's photo (migrations 020, 022): DOC's thumbnail when its hero photo may be
+# shown, else an external photo, else none. Needs the :non_commercial parameter
+# (settings.show_non_commercial_photos).
 THUMBNAIL = (
     f"trail_card_thumbnail(s.type, {ITEM_KEY_SQL}, "
-    "COALESCE(t.thumbnail_url, h.thumbnail_url, c.thumbnail_url)) AS thumbnail_url"
+    "COALESCE(t.thumbnail_url, h.thumbnail_url, c.thumbnail_url), "
+    "trail_doc_link_id(COALESCE(t.source_page_url, h.source_page_url, c.source_page_url)), "
+    ":non_commercial) AS thumbnail_url"
 )
 IN_BBOX = """
     AND ST_Intersects(COALESCE(t.geom, s.point),
@@ -330,7 +333,9 @@ ITEM_TABLES = {"track": "trail_tracks", "hut": "trail_huts", "campsite": "trail_
 ASSET_ID = {"track": "NULL", "hut": "x.asset_id", "campsite": "x.asset_id"}
 
 
-def item_with_doc_page(db: Session, item_type: str, item_id: int) -> RowMapping | None:
+def item_with_doc_page(
+    db: Session, item_type: str, item_id: int, non_commercial: bool
+) -> RowMapping | None:
     """One item and (LEFT JOIN) its DOC page, found by the link id in source_page_url.
     Region and point come from the search index, as in the result list (so the detail
     page and the list card agree). item_type comes from the path's Literal, never
@@ -342,7 +347,8 @@ def item_with_doc_page(db: Session, item_type: str, item_id: int) -> RowMapping 
                ST_Y(s.point) AS lat, ST_X(s.point) AS lng,
                trail_card_thumbnail(:type,
                    trail_item_key(:type, x.source_page_url, {ASSET_ID[item_type]}),
-                   x.thumbnail_url) AS thumbnail_url,
+                   x.thumbnail_url, trail_doc_link_id(x.source_page_url),
+                   :non_commercial) AS thumbnail_url,
                x.source_page_url,
                p.link_id, p.page_type, p.url AS doc_url, p.place, p.region AS doc_region,
                p.intro, p.booking_url, p.key_facts, p.highlights, p.notices, p.sections,
@@ -352,7 +358,8 @@ def item_with_doc_page(db: Session, item_type: str, item_id: int) -> RowMapping 
         LEFT JOIN trail_doc_pages p ON p.link_id = trail_doc_link_id(x.source_page_url)
         WHERE x.id = :id
     """
-    return db.execute(text(sql), {"id": item_id, "type": item_type}).mappings().first()
+    params = {"id": item_id, "type": item_type, "non_commercial": non_commercial}
+    return db.execute(text(sql), params).mappings().first()
 
 
 def photos_we_may_show(db: Session, link_id: str, non_commercial: bool) -> list[RowMapping]:
@@ -363,8 +370,7 @@ def photos_we_may_show(db: Session, link_id: str, non_commercial: bool) -> list[
         SELECT url, alt, caption, credit, licence, licence_url
         FROM trail_doc_photos
         WHERE link_id = :link_id
-          AND (licence IN ('doc', 'cc0')
-               OR (licence LIKE 'cc-by%' AND (:nc OR licence NOT LIKE '%-nc%')))
+          AND trail_photo_may_show(licence, :nc)  -- migration 022, as on the cards
         ORDER BY position
     """
     return list(db.execute(text(sql), {"link_id": link_id, "nc": non_commercial}).mappings())

@@ -7,6 +7,11 @@ requires-python = ">=3.13"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    # Needs the real data in the database (schools, suburbs, trails), so it runs
+    # on the Mac only. CI has an empty database: pytest -m "not needs_data"
+    "needs_data: needs the imported data (skipped in CI)",
+]
 
 [tool.ruff]
 line-length = 100

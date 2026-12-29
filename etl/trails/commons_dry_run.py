@@ -326,7 +326,10 @@ def usable(
     return near
 
 
-def write_reports(results: list[dict], reasons: dict[str, int], total: int) -> None:
+def write_reports(
+    results: list[dict], reasons: dict[str, int], total: int, saved: int | None
+) -> None:
+    """saved: photos written to the database (--save), or None for a dry run."""
     REPORTS.mkdir(parents=True, exist_ok=True)
     (REPORTS / "commons_dry_run.json").write_text(
         json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8"
@@ -341,8 +344,12 @@ def write_reports(results: list[dict], reasons: dict[str, int], total: int) -> N
     lines = [
         "# Wikimedia Commons dry run",
         "",
-        f"Target items (no DOC photo we may show): **{total}**. Nothing was written to the "
-        "database.",
+        f"Target items (no DOC photo we may show): **{total}**. "
+        + (
+            "Nothing was written to the database (dry run)."
+            if saved is None
+            else f"Saved **{saved}** photos to trail_external_photos."
+        ),
         "",
         "| Type | Items | With a nearby free photo | With a photo that names it |",
         "|---|---|---|---|",
@@ -463,14 +470,15 @@ def main() -> None:
                 found = sum(1 for r in results if r["photos"])
                 print(f"  {n}/{len(items)} checked, {found} with a candidate", flush=True)
 
+        saved_count: int | None = None
         stopped_early = len(results) < len(items)
         if args.save and stopped_early:
             print("Not saved: the run stopped early (start it again to finish)", file=sys.stderr)
         elif args.save:
-            saved = save(conn, results, args.include_nearby)
-            print(f"Saved {saved} photos to trail_external_photos")
+            saved_count = save(conn, results, args.include_nearby)
+            print(f"Saved {saved_count} photos to trail_external_photos")
 
-    write_reports(results, reasons, len(results))
+    write_reports(results, reasons, len(results), saved_count)
     print(f"Reports: {REPORTS / 'commons_dry_run.md'} and .html")
 
 

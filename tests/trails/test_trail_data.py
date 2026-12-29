@@ -17,6 +17,7 @@ MIN_ROWS = {
 }
 
 
+@pytest.mark.needs_data
 @pytest.mark.parametrize(("table", "minimum"), MIN_ROWS.items())
 def test_tables_are_loaded(db, table, minimum):
     assert db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] >= minimum
@@ -57,6 +58,7 @@ def test_dogs_category(db, note, expected):
     assert db.execute("SELECT trail_dogs_category(%s)", (note,)).fetchone()[0] == expected
 
 
+@pytest.mark.needs_data
 def test_campsite_dogs_are_filled(db):
     """The old import made every campsite "no dogs". Now most have a category, and
     every campsite with a known sentence got one (unknown ones would be NULL)."""
@@ -100,6 +102,7 @@ def test_places_have_a_weather_link(db):
         assert missing == 0, table
 
 
+@pytest.mark.needs_data
 def test_geometry_is_wgs84_and_inside_nz(db):
     """Stored as longitude/latitude (EPSG:4326), unlike the NZTM school tables."""
     srid, inside = db.execute(
@@ -113,6 +116,7 @@ def test_geometry_is_wgs84_and_inside_nz(db):
     assert inside
 
 
+@pytest.mark.needs_data
 def test_new_rows_get_fresh_ids(db):
     """The id counter must be past the highest id (also after load_from_kiwitrail,
     which keeps the old ids)."""
@@ -140,12 +144,14 @@ def test_profile_matches_3d_line(db):
     assert bad == 0
 
 
+@pytest.mark.needs_data
 def test_heights_are_plausible(db):
     """NZ goes from sea level to Aoraki/Mount Cook (3,724 m)."""
     low, high = db.execute("SELECT min(elev_min), max(elev_max) FROM trail_track_route").fetchone()
     assert -10 <= low and high <= 3724
 
 
+@pytest.mark.needs_data
 def test_sources_are_recorded(db):
     """Each import records its source (name, publisher, licence) for the credits."""
     keys = {
@@ -248,6 +254,7 @@ def test_every_track_with_routes_has_a_length_range(db):
     assert missing == 0
 
 
+@pytest.mark.needs_data
 def test_a_network_of_short_walks_keeps_its_short_walk(db):
     """Urupukapuka Island: 36 routes, 11.6 km in all. A family filtering "under 5 km"
     must still find it, so min is a short walk, max is everything."""
@@ -291,6 +298,7 @@ BREAK_A_KEY = [
 ]  # fmt: skip
 
 
+@pytest.mark.needs_data
 @pytest.mark.parametrize(("sql", "error"), BREAK_A_KEY)
 def test_the_database_refuses_a_broken_key(db, sql, error):
     """So an import with bad keys fails (and keeps the old rows) instead of loading.

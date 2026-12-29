@@ -231,6 +231,7 @@ def list_items(
     filter_sql, filter_params = repository.filters_sql(filters)
     area_sql += filter_sql
     params |= filter_params
+    params["non_commercial"] = settings.show_non_commercial_photos  # card photos
 
     total = repository.count_items_in_area(db, area_sql, params)
     rows = repository.items_in_area(db, area_sql, params, page_size, (page - 1) * page_size)
@@ -263,6 +264,7 @@ def list_markers(
     params |= bbox_params(bbox_from_text(bbox))
     filter_sql, filter_params = repository.filters_sql(filters)
     params |= filter_params
+    params["non_commercial"] = settings.show_non_commercial_photos  # card photos
     rows = repository.markers_in_area(db, repository.IN_BBOX + filter_sql, params, MAX_MARKERS)
     return [ItemMarker(**r) for r in rows]
 
@@ -376,7 +378,7 @@ def get_item_detail(item_type: ItemType, item_id: int, db: DbSession) -> ItemDet
     settings.show_non_commercial_photos). Alerts are not included: they are only on
     DOC's live page (`doc.url`).
     """
-    row = repository.item_with_doc_page(db, item_type, item_id)
+    row = repository.item_with_doc_page(db, item_type, item_id, settings.show_non_commercial_photos)
     if row is None:
         raise HTTPException(404, f"{item_type.capitalize()} not found")
 

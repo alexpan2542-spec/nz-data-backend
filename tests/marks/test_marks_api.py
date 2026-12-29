@@ -53,6 +53,7 @@ def url(item_type: str, key: str, mark: str) -> str:
     return f"{MARKS}/{item_type}/{key}/{mark}"
 
 
+@pytest.mark.needs_data
 def test_signed_out_gets_401_everywhere(client, items):
     key = items["track"][0]
     browser = TestClient(app, base_url="https://testserver")
@@ -61,6 +62,7 @@ def test_signed_out_gets_401_everywhere(client, items):
     assert browser.delete(url("track", key, "save")).status_code == 401
 
 
+@pytest.mark.needs_data
 def test_save_then_list_then_unsave(conn, items):
     browser = signed_in("1")
     assert browser.get(MARKS).json() == []
@@ -77,6 +79,7 @@ def test_save_then_list_then_unsave(conn, items):
     assert browser.get(MARKS).json() == []
 
 
+@pytest.mark.needs_data
 def test_put_and_delete_are_idempotent(items):
     """A double click or a retry changes nothing: still one mark, same created_at."""
     browser = signed_in("2")
@@ -91,6 +94,7 @@ def test_put_and_delete_are_idempotent(items):
     assert browser.get(MARKS).json() == []
 
 
+@pytest.mark.needs_data
 def test_save_and_completed_are_separate_and_every_type_works(items):
     browser = signed_in("3")
     for item_type, (key, _, _) in items.items():
@@ -108,6 +112,7 @@ def test_save_and_completed_are_separate_and_every_type_works(items):
     assert ("hut", "save") not in left and ("hut", "completed") in left
 
 
+@pytest.mark.needs_data
 def test_users_only_see_their_own_marks(items):
     alice, bob = signed_in("alice"), signed_in("bob")
     key = items["campsite"][0]
@@ -158,6 +163,7 @@ def test_a_mark_on_an_item_that_is_gone_is_hidden_but_can_be_removed(conn):
     assert left == 0
 
 
+@pytest.mark.needs_data
 def test_deleting_the_account_deletes_its_marks(conn, items):
     browser = signed_in("6")
     browser.put(url("track", items["track"][0], "completed"))
@@ -171,6 +177,7 @@ def test_deleting_the_account_deletes_its_marks(conn, items):
     assert left == 0
 
 
+@pytest.mark.needs_data
 def test_marks_are_never_cached(items):
     browser = signed_in("7")
     assert browser.get(MARKS).headers["cache-control"] == "no-store"
@@ -187,6 +194,7 @@ def likes_of(client, *items: str) -> list[int]:
     return [c["likes"] for c in response.json()]
 
 
+@pytest.mark.needs_data
 def test_likes_are_counted_for_everyone(client, items):
     """Two users like a track: everyone (signed out too) sees 2. Save and completed
     are private: they are not counted."""
@@ -210,6 +218,7 @@ def test_likes_are_counted_for_everyone(client, items):
     assert likes_of(client, item) == [start]
 
 
+@pytest.mark.needs_data
 def test_a_like_is_one_of_my_marks(items):
     browser = signed_in("like-me")
     key = items["hut"][0]
@@ -217,6 +226,7 @@ def test_a_like_is_one_of_my_marks(items):
     assert [(m["key"], m["mark"]) for m in browser.get(MARKS).json()] == [(key, "like")]
 
 
+@pytest.mark.needs_data
 def test_counts_come_in_the_order_asked_with_zeros(client, items):
     hut, camp = items["hut"][0], items["campsite"][0]
     browser = signed_in("like-order")
@@ -245,6 +255,7 @@ def test_counts_reject_bad_input(client, items_param):
     assert client.get(COUNTS, params={"items": items_param}).status_code == 422
 
 
+@pytest.mark.needs_data
 def test_counts_are_never_cached(client, items):
     response = client.get(COUNTS, params={"items": [f"hut:{items['hut'][0]}"]})
     assert response.headers["cache-control"] == "no-store"

@@ -1,5 +1,7 @@
 """/api/schools/{id}/dashboard: every section of the school panel."""
 
+import pytest
+
 from tests.conftest import first_id, school_id
 
 
@@ -13,6 +15,7 @@ def test_unknown_school(client):
     assert client.get("/api/schools/999999/dashboard").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_facts_only_no_made_up_scores(client, db):
     """Alex's rule (2026-12-22): show facts, not an index we calculate ourselves."""
     data = dashboard(client, db, "Auckland Grammar School")
@@ -22,6 +25,7 @@ def test_facts_only_no_made_up_scores(client, db):
 
 
 # --------------------------------------------------------------------- community
+@pytest.mark.needs_data
 def test_community_facts(client, db):
     c = dashboard(client, db, "Macleans College")["community"]
     assert c["roll"] > 1000
@@ -29,6 +33,7 @@ def test_community_facts(client, db):
     assert c["donations"] in ("may_request", "camp_only", "not_applicable")
 
 
+@pytest.mark.needs_data
 def test_ethnicity_is_total_response(client, db):
     c = dashboard(client, db, "Macleans College")["community"]
     groups = c["ethnicity"]
@@ -39,12 +44,14 @@ def test_ethnicity_is_total_response(client, db):
     assert "more than one ethnic group" in c["ethnicity_note"]
 
 
+@pytest.mark.needs_data
 def test_asian_percent(client, db):
     c = dashboard(client, db, "Macleans College")["community"]
     asian = next(g for g in c["ethnicity"] if g["group"] == "asian")
     assert c["asian_percent"] == asian["percent"]
 
 
+@pytest.mark.needs_data
 def test_eqi_position_is_against_all_schools(client, db):
     low = dashboard(client, db, "Macleans College")["community"]["eqi"]
     high = dashboard(client, db, "Silverdale Normal School")["community"]["eqi"]
@@ -58,6 +65,7 @@ def test_eqi_position_is_against_all_schools(client, db):
     assert "not the quality of teaching" in low["note"]
 
 
+@pytest.mark.needs_data
 def test_private_school_has_no_eqi(client, db):
     sid = first_id(
         db,
@@ -69,6 +77,7 @@ def test_private_school_has_no_eqi(client, db):
     assert c["donations"] == "not_applicable"
 
 
+@pytest.mark.needs_data
 def test_sources_listed(client, db):
     sources = dashboard(client, db, "Macleans College")["sources"]
     assert sources[0]["publisher"] == "Ministry of Education"
@@ -76,6 +85,7 @@ def test_sources_listed(client, db):
 
 
 # --------------------------------------------------------------------- rolls
+@pytest.mark.needs_data
 def test_roll_history(client, db):
     data = dashboard(client, db, "Silverdale Normal School")
     r = data["rolls"]
@@ -86,11 +96,13 @@ def test_roll_history(client, db):
     assert "Student rolls by school (1 July)" in [s["name"] for s in data["sources"]]
 
 
+@pytest.mark.needs_data
 def test_roll_change_over_5_years(client, db):
     c = dashboard(client, db, "Silverdale Normal School")["rolls"]["change_5y"]
     assert c == {"from_year": 2021, "to_year": 2026, "from_roll": 361, "to_roll": 379, "percent": 5}
 
 
+@pytest.mark.needs_data
 def test_school_without_roll_returns(client, db):
     data = dashboard(client, db, "Taranaki Activity Centre")
     assert data["rolls"] is None
@@ -98,6 +110,7 @@ def test_school_without_roll_returns(client, db):
 
 
 # --------------------------------------------------------------------- rent premium
+@pytest.mark.needs_data
 def test_rent_premium(client, db):
     data = dashboard(client, db, "Auckland Grammar School")
     r = data["rent_premium"]
@@ -112,12 +125,14 @@ def test_rent_premium(client, db):
     assert "Rental bond data (detailed quarterly, by SA2)" in names
 
 
+@pytest.mark.needs_data
 def test_rent_premium_not_enough_data(client, db):
     r = dashboard(client, db, "Invercargill Middle School")["rent_premium"]
     assert r["enough_data"] is False
     assert r["percent"] is None
 
 
+@pytest.mark.needs_data
 def test_no_zone_no_rent_premium(client, db):
     sid = first_id(
         db,
@@ -128,6 +143,7 @@ def test_no_zone_no_rent_premium(client, db):
 
 
 # --------------------------------------------------------------------- NCEA context
+@pytest.mark.needs_data
 def test_ncea_context_for_a_secondary_school(client, db):
     data = dashboard(client, db, "Macleans College")
     n = data["ncea"]
@@ -143,10 +159,12 @@ def test_ncea_context_for_a_secondary_school(client, db):
     assert "NCEA attainment by School Equity Index group" in names
 
 
+@pytest.mark.needs_data
 def test_no_ncea_for_primary_schools(client, db):
     assert dashboard(client, db, "Silverdale Normal School")["ncea"] is None
 
 
+@pytest.mark.needs_data
 def test_private_school_has_ncea_but_no_group(client, db):
     sid = first_id(
         db,
@@ -160,6 +178,7 @@ def test_private_school_has_ncea_but_no_group(client, db):
 
 
 # --------------------------------------------------------------------- ERO
+@pytest.mark.needs_data
 def test_ero_new_format_report(client, db):
     data = dashboard(client, db, "Ōtūmoetai College")  # MoE 120: the sample report
     e = data["ero"]
@@ -176,12 +195,14 @@ def test_ero_new_format_report(client, db):
     assert "ERO school reports" in [s["name"] for s in data["sources"]]
 
 
+@pytest.mark.needs_data
 def test_ero_older_reports_only(client, db):
     e = dashboard(client, db, "Silverdale Normal School")["ero"]  # MoE 1940
     assert e["latest_report"] is None
     assert e["older_reports"][0]["title"].endswith("2023")
 
 
+@pytest.mark.needs_data
 def test_ero_area_school_has_more_areas(client, db):
     r = dashboard(client, db, "Taipa Area School")["ero"]["latest_report"]  # MoE 2
     labels = [a["label"] for a in r["areas"]]
@@ -190,6 +211,7 @@ def test_ero_area_school_has_more_areas(client, db):
     assert sum(r["counts"].values()) == len(labels)
 
 
+@pytest.mark.needs_data
 def test_ero_includes_the_report_shown_on_the_page(client, db):
     # ERO shows a school's latest older-format report ON its page, not in "Past Reports"
     ero = dashboard(client, db, "Hillcrest Normal School")["ero"]
@@ -198,6 +220,7 @@ def test_ero_includes_the_report_shown_on_the_page(client, db):
 
 
 # --------------------------------------------------------------------- zone population
+@pytest.mark.needs_data
 def test_zone_population_uses_the_real_year_levels(client, db):
     # "Restricted Composite (Year 7-10)" by type, but only Years 7–8 in its roll
     z = dashboard(client, db, "Berkley Normal Middle School")["zone_population"]
@@ -209,6 +232,7 @@ def test_zone_population_uses_the_real_year_levels(client, db):
     assert "2023 Census" in z["note"]
 
 
+@pytest.mark.needs_data
 def test_zone_population_primary(client, db):
     data = dashboard(client, db, "Silverdale Normal School")
     z = data["zone_population"]
@@ -218,6 +242,7 @@ def test_zone_population_primary(client, db):
     assert "2023 Census totals by topic for individuals and households, SA1" in names
 
 
+@pytest.mark.needs_data
 def test_school_without_a_zone_uses_its_suburb_and_neighbours(client, db):
     z = dashboard(client, db, "St John's College (Hillcrest)")["zone_population"]
     assert z["area_kind"] == "nearby"
@@ -226,6 +251,7 @@ def test_school_without_a_zone_uses_its_suburb_and_neighbours(client, db):
     assert z["residents"] > z["children"]
 
 
+@pytest.mark.needs_data
 def test_area_income(client, db):
     z = dashboard(client, db, "Hillcrest High School")["zone_population"]
     assert 20_000 < z["median_income"] < 100_000
@@ -237,6 +263,7 @@ def test_area_income(client, db):
     assert z["household_income_over_200k"] is False
 
 
+@pytest.mark.needs_data
 def test_household_income_position(client, db):
     rich = dashboard(client, db, "Macleans College")["zone_population"]
     other = dashboard(client, db, "Hillcrest High School")["zone_population"]

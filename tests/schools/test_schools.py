@@ -6,6 +6,7 @@ from app.schools.years import short_years
 from tests.conftest import HAMILTON_BBOX, first_id, school_id
 
 
+@pytest.mark.needs_data
 def test_schools_in_hamilton_returns_geojson(client):
     response = client.get("/api/schools", params={"bbox": HAMILTON_BBOX})
     assert response.status_code == 200
@@ -26,6 +27,7 @@ def test_schools_in_hamilton_returns_geojson(client):
     }
 
 
+@pytest.mark.needs_data
 def test_level_filter(client):
     params = {"bbox": HAMILTON_BBOX, "level": ["secondary", "intermediate"]}
     data = client.get("/api/schools", params=params).json()
@@ -60,6 +62,7 @@ def test_missing_bbox_is_rejected(client):
     assert client.get("/api/schools").status_code == 422
 
 
+@pytest.mark.needs_data
 def test_school_detail_with_zone(client, db):
     sid = school_id(db, "Hamilton Boys' High School")
     data = client.get(f"/api/schools/{sid}").json()
@@ -70,6 +73,7 @@ def test_school_detail_with_zone(client, db):
     assert "geometry" not in data["zones"][0]  # shapes come from /zones
 
 
+@pytest.mark.needs_data
 def test_school_detail_without_zone(client, db):
     sid = first_id(
         db,
@@ -87,6 +91,7 @@ def test_school_not_found(client):
     assert client.get("/api/schools/999999/zones").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_school_zones_geojson(client, db):
     sid = school_id(db, "Hamilton Boys' High School")
     data = client.get(f"/api/schools/{sid}/zones").json()
@@ -97,6 +102,7 @@ def test_school_zones_geojson(client, db):
     assert 174 < lng < 177 and -39 < lat < -37  # WGS84 near Hamilton, lng first
 
 
+@pytest.mark.needs_data
 def test_schools_have_a_short_years_label(client):
     data = client.get("/api/schools", params={"bbox": HAMILTON_BBOX}).json()
     by_name = {f["properties"]["name"]: f["properties"] for f in data["features"]}
@@ -110,6 +116,7 @@ def test_short_years():
     assert short_years("Specialist School") is None
 
 
+@pytest.mark.needs_data
 def test_map_label_uses_the_years_really_taught(client):
     # Berkley Normal Middle (Hamilton) is "Year 7-10" by type but teaches Years 7–8
     data = client.get("/api/schools", params={"bbox": HAMILTON_BBOX}).json()

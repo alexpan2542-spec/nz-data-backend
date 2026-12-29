@@ -2,6 +2,8 @@
 
 from datetime import date
 
+import pytest
+
 from tests.conftest import HAMILTON_BBOX
 
 
@@ -15,6 +17,7 @@ def areas(client, **params) -> list[dict]:
     return [f["properties"] for f in data["features"]]
 
 
+@pytest.mark.needs_data
 def test_areas_in_hamilton_with_headline_rent(client):
     response = client.get("/api/areas", params={"bbox": HAMILTON_BBOX})
     assert response.status_code == 200
@@ -33,6 +36,7 @@ def test_areas_in_hamilton_with_headline_rent(client):
         assert 0 <= months_between(data["quarter"], rent["quarter"]) < 12
 
 
+@pytest.mark.needs_data
 def test_headline_rent_uses_the_last_12_months(client):
     """Many suburbs have no 3-bedroom median in the latest quarter: an older
     one from the last 12 months fills the gap (Hamilton Central, July 2026)."""
@@ -46,6 +50,7 @@ def test_headline_rent_uses_the_last_12_months(client):
     assert older  # at least one headline comes from an earlier quarter
 
 
+@pytest.mark.needs_data
 def test_bedrooms_change_the_rent(client):
     def medians(bedrooms):
         return [
@@ -71,6 +76,7 @@ def test_small_sample_flag(client):
             assert rent["small_sample"] == (rent["bond_count"] < 10)
 
 
+@pytest.mark.needs_data
 def test_areas_are_suburbs_with_town_city(client):
     data = client.get("/api/areas", params={"bbox": HAMILTON_BBOX}).json()
     props = {f["properties"]["name"]: f["properties"] for f in data["features"]}
@@ -81,6 +87,7 @@ def test_areas_are_suburbs_with_town_city(client):
     assert not any(name.startswith(("Inland water", "Inlet", "Oceanic")) for name in props)
 
 
+@pytest.mark.needs_data
 def test_areas_have_a_point_inside(client, db):
     """The map puts the rent dot here, so it must be inside the suburb."""
     data = client.get("/api/areas", params={"bbox": HAMILTON_BBOX}).json()
@@ -98,6 +105,7 @@ def suburb_id(client, name: str) -> int:
     return next(p["id"] for p in areas(client) if p["name"] == name)
 
 
+@pytest.mark.needs_data
 def test_suburb_rent_table(client):
     response = client.get(f"/api/areas/{suburb_id(client, 'Chartwell')}")
     assert response.status_code == 200
@@ -116,6 +124,7 @@ def test_suburb_rent_table(client):
     assert ("all", "3") in keys
 
 
+@pytest.mark.needs_data
 def test_suburb_rent_rows_are_in_display_order(client):
     rows = client.get(f"/api/areas/{suburb_id(client, 'Chartwell')}").json()["rows"]
     dwelling_order = ["all", "house", "apartment", "flat", "room", "boarding_house"]
@@ -127,6 +136,7 @@ def test_suburb_rent_rows_are_in_display_order(client):
     assert positions == sorted(positions)
 
 
+@pytest.mark.needs_data
 def test_suburb_rent_rows_are_recent(client):
     latest = client.get("/api/areas", params={"bbox": HAMILTON_BBOX}).json()["quarter"]
     rows = client.get(f"/api/areas/{suburb_id(client, 'Hamilton Central')}").json()["rows"]
@@ -138,6 +148,7 @@ def test_suburb_rent_not_found(client):
     assert client.get("/api/areas/999999999").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_city_is_not_a_suburb(client, db):
     city_id = db.execute(
         "SELECT id FROM area_boundaries WHERE level = 'district' AND name = 'Hamilton City'"
@@ -145,6 +156,7 @@ def test_city_is_not_a_suburb(client, db):
     assert client.get(f"/api/areas/{city_id}").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_suburb_profile(client):
     """Who lives in the suburb: census facts as percents, income ranked among suburbs."""
     p = client.get(f"/api/areas/{suburb_id(client, 'Chartwell')}").json()["profile"]

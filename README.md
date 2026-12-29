@@ -37,3 +37,31 @@ cp .env.example .env
 ```bash
 .venv/bin/ruff format app tests && .venv/bin/ruff check app tests && .venv/bin/pytest -q
 ```
+
+Tests marked `needs_data` need the imported data (schools, suburbs, trails) and run
+on your own machine only. CI (GitHub Actions, `.github/workflows/ci.yml`) runs ruff,
+applies every migration to a fresh PostGIS, runs `pytest -m "not needs_data"`, and
+checks that the Docker image builds.
+
+## Docker
+
+The API and PostgreSQL + PostGIS in containers. Put `POSTGRES_PASSWORD` in `.env`
+first (see `.env.example`).
+
+```bash
+docker compose up --build -d     # db, then migrations, then the API
+curl localhost:8080/api/health   # API: http://localhost:8080/docs
+docker compose logs -f api
+docker compose down              # stop (the data stays; `down -v` deletes it)
+```
+
+The container database starts with the tables but no data. To copy your local
+data in (port 5433 is the container's Postgres):
+
+```bash
+pg_dump -Fc -d nzgeo -f /tmp/nzgeo.dump
+pg_restore -h localhost -p 5433 -U nzgeo -d nzgeo --clean --if-exists --no-owner /tmp/nzgeo.dump
+```
+
+One error is expected and harmless: `cannot drop extension postgis because other
+objects depend on it` (the PostGIS image also installs `postgis_topology`).

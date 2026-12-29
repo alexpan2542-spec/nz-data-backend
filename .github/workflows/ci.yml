@@ -1,0 +1,73 @@
+# Checks every push to main and every pull request:
+#   lint    ruff (lint + format)
+#   test    migrations on a fresh PostGIS, then the tests that need no data
+#   docker  the API image builds
+#
+# The tests marked needs_data (schools, suburbs, trails: 164 of them) need the
+# imported data (~500 MB), so they run on the Mac only. See pyproject.toml.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch cancels the run still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        # The same PostgreSQL + PostGIS as docker-compose.yml
+        image: postgis/postgis:18-3.7
+        env:
+          POSTGRES_DB: nzgeo
+          # A throwaway database that lives only for this run: not a secret
+          POSTGRES_PASSWORD: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nzgeo"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:ci@localhost:5432/nzgeo
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      # Every migration must apply cleanly on an empty database
+      - run: python -m db.migrate
+      - run: pytest -m "not needs_data"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --tag nz-data-api .

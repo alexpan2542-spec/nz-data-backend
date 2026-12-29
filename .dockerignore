@@ -1,0 +1,18 @@
+# Not sent to `docker build`: keeps the image small and secrets out of it.
+# Secrets
+.env
+# Local tools, caches and data (data/ is hundreds of MB of downloads)
+.venv/
+data/
+.git/
+.idea/
+.vscode/
+.pytest_cache/
+.ruff_cache/
+**/__pycache__/
+.DS_Store
+# Not needed to run the API
+tests/
+etl/
+docs/
+*.md

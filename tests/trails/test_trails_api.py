@@ -9,6 +9,7 @@ import pytest
 MISSING = 999_999
 
 
+@pytest.mark.needs_data
 def test_track_detail(client):
     response = client.get("/api/trails/tracks/1")
     assert response.status_code == 200
@@ -24,6 +25,7 @@ def test_track_detail(client):
     assert 165 < lng < 179 and -48 < lat < -34
 
 
+@pytest.mark.needs_data
 def test_routes_have_a_height_profile(client):
     routes = client.get("/api/trails/tracks/11/routes").json()
     assert [r["route_no"] for r in routes] == [1, 2]
@@ -36,6 +38,7 @@ def test_routes_have_a_height_profile(client):
         assert min(heights) == r["elev_min"] and max(heights) == r["elev_max"]
 
 
+@pytest.mark.needs_data
 def test_3d_lines_have_height(client):
     data = client.get("/api/trails/tracks/1/3d").json()
     assert data["type"] == "FeatureCollection"
@@ -46,6 +49,7 @@ def test_3d_lines_have_height(client):
     assert max(c[2] for c in coords) == feature["properties"]["elev_max"]
 
 
+@pytest.mark.needs_data
 def test_track_without_elevation_data(client):
     """Chatham Islands: no tiles, so routes without a profile and no 3D lines."""
     routes = client.get("/api/trails/tracks/258/routes").json()
@@ -59,6 +63,7 @@ def test_unknown_track_is_404(client, path):
     assert client.get(f"/api/trails/tracks/{MISSING}{path}").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_regions(client):
     regions = client.get("/api/trails/regions").json()
     assert len(regions) == 17
@@ -75,6 +80,7 @@ def test_unknown_region_is_404(client):
     assert client.get("/api/trails/regions/00").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_elevation_tiles(client):
     data = client.get("/api/trails/elevation-tiles").json()
     assert data["type"] == "FeatureCollection"
@@ -90,6 +96,7 @@ def item_id(db, table: str, name: str) -> int:
     return db.execute(f"SELECT id FROM {table} WHERE name ILIKE %s", (name,)).fetchone()[0]
 
 
+@pytest.mark.needs_data
 def test_track_detail_with_its_doc_page(client, db):
     tac = item_id(db, "trail_tracks", "Tongariro Alpine Crossing")
     item = client.get(f"/api/trails/items/track/{tac}").json()
@@ -110,6 +117,7 @@ def test_track_detail_with_its_doc_page(client, db):
     assert "Janice Chen" not in {p["credit"] for p in photos}  # her photo is ©
 
 
+@pytest.mark.needs_data
 def test_related_items_open_our_own_items(client, db):
     """McIntosh Hut's page lists its track; the API adds our id for it."""
     hut = item_id(db, "trail_huts", "McIntosh Hut")
@@ -120,6 +128,7 @@ def test_related_items_open_our_own_items(client, db):
     assert track["item_id"] == item_id(db, "trail_tracks", "Mt McIntosh Loop Track")
 
 
+@pytest.mark.needs_data
 def test_no_doc_content_when_the_page_is_about_something_else(client, db):
     """10 East Coast huts link to DOC's "Te Urewera hut removals" page: showing that
     as the hut's own page would be wrong."""

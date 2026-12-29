@@ -12,12 +12,14 @@ NEVER_CACHED = {"/api/health"}
 # Never stored by a browser or a CDN: answers about the signed-in user (a shared
 # cache could otherwise give one user's answer to another), and like counts
 # (they change all the time; after a like, the number must be right at once),
-# and comments (they change, and each says whether it is the user's own)
+# and comments (they change, and each says whether it is the user's own),
+# and the user's search history
 PRIVATE_PREFIXES = (
     "/api/auth/",
     "/api/trails/marks",
     "/api/trails/counts",
     "/api/trails/comments",
+    "/api/search-history",
 )
 
 

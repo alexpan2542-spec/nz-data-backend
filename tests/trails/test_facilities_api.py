@@ -6,6 +6,7 @@ import pytest
 WHAKAPAPA = "175.50,-39.25,175.62,-39.18"
 
 
+@pytest.mark.needs_data
 def test_facilities_in_bbox(client):
     response = client.get("/api/trails/facilities", params={"bbox": WHAKAPAPA})
     assert response.status_code == 200
@@ -21,6 +22,7 @@ def test_facilities_in_bbox(client):
     assert named == sorted(named, reverse=True)
 
 
+@pytest.mark.needs_data
 def test_facilities_by_type(client):
     response = client.get(
         "/api/trails/facilities", params={"bbox": WHAKAPAPA, "types": ["toilet", "peak"]}
@@ -29,6 +31,7 @@ def test_facilities_by_type(client):
     assert {f["type"] for f in response.json()} == {"toilet", "peak"}
 
 
+@pytest.mark.needs_data
 def test_facilities_limit(client):
     # all of NZ: far more than the limit
     response = client.get("/api/trails/facilities", params={"bbox": "166,-47.5,179,-34"})

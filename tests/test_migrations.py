@@ -47,6 +47,7 @@ EXPECTED_TABLES = {
     "user_sessions",
     "user_item_marks",
     "user_comments",
+    "user_search_history",
 }
 PREFIXES = ("meta_", "area_", "census_", "rent_", "school_", "trail_", "user_")
 POSTGIS_TABLES = {"spatial_ref_sys"}  # created by the PostGIS extension, not by us

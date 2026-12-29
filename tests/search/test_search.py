@@ -15,6 +15,7 @@ def group(client, group_type: str) -> list[dict]:
     return next(g for g in groups if g["type"] == group_type)["items"]
 
 
+@pytest.mark.needs_data
 def test_search_index_has_suburb_and_school_groups(client):
     response = client.get("/api/search-index")
     assert response.status_code == 200
@@ -30,6 +31,7 @@ def test_search_index_has_suburb_and_school_groups(client):
     assert len(groups[2]["items"]) > 2000  # all of NZ: about 2,560 open schools
 
 
+@pytest.mark.needs_data
 def test_school_items_have_name_place_and_point(client):
     items = group(client, "school")
     hamilton = [i for i in items if i["name"] == "Hamilton Boys' High School"]
@@ -55,12 +57,14 @@ def test_only_open_schools_are_listed(client, db):
     assert len(items) == open_count
 
 
+@pytest.mark.needs_data
 def test_macrons_are_kept(client):
     # The frontend removes macrons for matching; the API must send the real names.
     names = {i["name"] for i in group(client, "school")}
     assert any("ā" in n or "ō" in n for n in names)
 
 
+@pytest.mark.needs_data
 def test_search_index_is_gzipped(client):
     response = client.get("/api/search-index", headers={"Accept-Encoding": "gzip"})
     assert response.headers.get("Content-Encoding") == "gzip"
@@ -106,12 +110,14 @@ def test_zone_tag():
     assert zone_tag(False, False).value == "no_zone"
 
 
+@pytest.mark.needs_data
 def test_no_zone_school_is_tagged(client):
     items = group(client, "school")
     lake = next(i for i in items if i["name"] == "Lake Rerewhakaaitu School")
     assert [t["label"] for t in lake["tags"]] == ["Years 1–8", "Public", "No zone"]
 
 
+@pytest.mark.needs_data
 def test_suburb_items(client):
     suburbs = group(client, "suburb")
     by_name = {}
@@ -130,6 +136,7 @@ def test_suburb_items(client):
     assert "tags" not in item or item["tags"] == []
 
 
+@pytest.mark.needs_data
 def test_suburb_ids_match_the_map(client):
     """The map (/api/areas) and the search use the same suburb ids,
     so the map can highlight the suburb the user picked."""
@@ -150,6 +157,7 @@ def test_schools_have_no_bbox(client):
     assert all("bbox" not in s for s in group(client, "school"))
 
 
+@pytest.mark.needs_data
 def test_city_items(client):
     cities = {c["name"]: c for c in group(client, "city")}
     assert "Auckland" in cities
@@ -166,6 +174,7 @@ def test_city_items(client):
     assert max_lng - min_lng < 0.2 and max_lat - min_lat < 0.2
 
 
+@pytest.mark.needs_data
 def test_city_box_is_land_only(client):
     """Council boundaries go 12 nautical miles out to sea; the box must not."""
     auckland = next(c for c in group(client, "city") if c["name"] == "Auckland")
@@ -187,6 +196,7 @@ def test_year_tag_uses_the_years_really_taught():
     assert tag.value == "7-8"
 
 
+@pytest.mark.needs_data
 def test_search_index_shows_berkley_as_years_7_to_8(client):
     groups = client.get("/api/search-index").json()["groups"]
     schools = next(g for g in groups if g["type"] == "school")["items"]

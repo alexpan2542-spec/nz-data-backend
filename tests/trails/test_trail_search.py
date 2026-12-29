@@ -43,23 +43,27 @@ def test_normalize_name(db, name, expected):
 # ---------- /search ----------
 
 
+@pytest.mark.needs_data
 def test_macrons_and_case_dont_matter(client):
     results = search(client, "TAUPO", **HAMILTON)
     assert results[0]["name"] == "Taupō"
     assert results[0]["label"] == "Town"
 
 
+@pytest.mark.needs_data
 def test_important_places_come_first(client):
     # The city, not one of the many "Hamilton ..." streams and roads
     first = search(client, "hamilton", **HAMILTON)[0]
     assert (first["name"], first["type"], first["kind"]) == ("Hamilton", "city", "place")
 
 
+@pytest.mark.needs_data
 def test_a_word_inside_the_name_counts(client):
     # "Mount" is the second word of "Aoraki/Mount Cook", and "Mt" = "Mount"
     assert search(client, "mt cook", **HAMILTON)[0]["name"] == "Aoraki/Mount Cook"
 
 
+@pytest.mark.needs_data
 def test_tracks_huts_and_places_in_one_list(client):
     results = search(client, "tongariro", limit=10)
     kinds = {(r["kind"], r["type"]) for r in results}
@@ -68,11 +72,13 @@ def test_tracks_huts_and_places_in_one_list(client):
     assert "Tongariro Alpine Crossing" in names(results)
 
 
+@pytest.mark.needs_data
 def test_shorter_name_first_when_equal(client):
     # The whole track before its sections
     assert search(client, "kepler", **HAMILTON)[0]["name"] == "Kepler Track"
 
 
+@pytest.mark.needs_data
 def test_typos_still_find_it(client):
     assert search(client, "tongariro crosing")[0]["name"] == "Tongariro Alpine Crossing"
 
@@ -88,6 +94,7 @@ def test_typos_still_find_it(client):
         ("wellingtn", "Wellington Region"),  # same first result as "wellington"
     ],
 )
+@pytest.mark.needs_data
 def test_one_wrong_letter_finds_the_place(client, typed, expected):
     first = search(client, typed, **HAMILTON)[0]
     assert first["name"] == expected
@@ -97,12 +104,14 @@ def test_typo_search_does_not_find_nonsense(client):
     assert search(client, "zzqqxxjj") == []
 
 
+@pytest.mark.needs_data
 def test_same_names_are_told_apart_by_context(client):
     mill_creeks = [r for r in search(client, "mill creek", limit=20) if r["name"] == "Mill Creek"]
     contexts = {r["context"] for r in mill_creeks}
     assert len(mill_creeks) >= 5 and len(contexts) >= 4
 
 
+@pytest.mark.needs_data
 def test_nearer_first_among_equals(client):
     # The same streams, seen from Hamilton and from Nelson
     from_hamilton = search(client, "mill creek", limit=20, **HAMILTON)
@@ -113,6 +122,7 @@ def test_nearer_first_among_equals(client):
     assert streams_n[0] in {"Nelson", "Tasman"}
 
 
+@pytest.mark.needs_data
 def test_result_shape(client):
     results = search(client, "hooker valley")
     track = next(r for r in results if r["type"] == "track")
@@ -125,12 +135,14 @@ def test_result_shape(client):
     assert detail["name"] == track["name"]
 
 
+@pytest.mark.needs_data
 def test_areas_have_a_bbox_and_points_dont(client):
     results = {r["type"]: r for r in search(client, "waikato", limit=20)}
     assert results["region"]["bbox"] is not None
     assert all(r["bbox"] is None for r in search(client, "pinnacles hut") if r["type"] == "hut")
 
 
+@pytest.mark.needs_data
 def test_limit(client):
     assert len(search(client, "ta", limit=3)) == 3
     assert len(search(client, "ta")) == 8  # the default
@@ -195,6 +207,7 @@ def get_items(client, **params) -> dict:
     return response.json()
 
 
+@pytest.mark.needs_data
 def test_items_in_a_circle_nearest_first(client, db):
     page = get_items(client, radius_km=10, **WHAKAPAPA)
     assert page["total"] >= 10
@@ -206,6 +219,7 @@ def test_items_in_a_circle_nearest_first(client, db):
     assert [(i["type"], i["id"]) for i in page["items"]] == expected
 
 
+@pytest.mark.needs_data
 def test_items_in_a_bbox(client):
     bbox = "175.5,-39.3,175.8,-39.0"
     page = get_items(client, bbox=bbox)
@@ -215,6 +229,7 @@ def test_items_in_a_bbox(client):
     assert item_names == sorted(item_names)
 
 
+@pytest.mark.needs_data
 def test_a_track_counts_when_its_line_is_in_the_area(client, db):
     # A small box on the Crossing's line, away from its marker point
     lng, lat = db.execute(
@@ -227,6 +242,7 @@ def test_a_track_counts_when_its_line_is_in_the_area(client, db):
     assert 828 in [i["id"] for i in page["items"]]
 
 
+@pytest.mark.needs_data
 def test_items_filter_by_type(client):
     page = get_items(client, radius_km=20, types=["hut", "campsite"], **WHAKAPAPA)
     assert page["total"] > 0
@@ -234,6 +250,7 @@ def test_items_filter_by_type(client):
     assert all(i["difficulty"] is None for i in page["items"])  # tracks only
 
 
+@pytest.mark.needs_data
 def test_pages_split_the_list_without_gaps(client):
     one = get_items(client, radius_km=20, page_size=5, **WHAKAPAPA)
     two = get_items(client, radius_km=20, page_size=5, page=2, **WHAKAPAPA)
@@ -244,6 +261,7 @@ def test_pages_split_the_list_without_gaps(client):
     assert key == [(i["type"], i["id"]) for i in everything["items"]]
 
 
+@pytest.mark.needs_data
 def test_a_page_after_the_end_is_empty_but_keeps_the_total(client):
     page = get_items(client, radius_km=5, page=999, **WHAKAPAPA)
     assert page["items"] == [] and page["total"] > 0
@@ -298,6 +316,7 @@ def get_markers(client, **params) -> list[dict]:
         },
     ],
 )
+@pytest.mark.needs_data
 def test_markers_are_exactly_the_items_of_the_list(client, params):
     # The map and the list must never disagree (the Plan My Walk bug): the same
     # area and filters give the same items, the list just pages them.
@@ -309,6 +328,7 @@ def test_markers_are_exactly_the_items_of_the_list(client, params):
     assert {(i["type"], i["id"]) for i in page["items"]} <= marker_keys
 
 
+@pytest.mark.needs_data
 def test_markers_have_what_a_marker_needs(client):
     markers = get_markers(client, bbox="175.5,-39.3,175.8,-39.0")
     crossing = next(m for m in markers if m["type"] == "track" and m["id"] == 828)
@@ -353,6 +373,7 @@ def counts_by_type(client, **filters) -> dict[str, int]:
         {"length_min_km": 5, "length_max_km": 10},
     ],
 )
+@pytest.mark.needs_data
 def test_track_filters_never_hide_huts_or_campsites(client, filters):
     everything = counts_by_type(client)
     filtered = counts_by_type(client, **filters)
@@ -361,6 +382,7 @@ def test_track_filters_never_hide_huts_or_campsites(client, filters):
     assert filtered["campsite"] == everything["campsite"]
 
 
+@pytest.mark.needs_data
 def test_hut_and_campsite_filters_only_narrow_their_own_kind(client):
     everything = counts_by_type(client)
     bookable = counts_by_type(client, hut_bookable="true")
@@ -371,6 +393,7 @@ def test_hut_and_campsite_filters_only_narrow_their_own_kind(client):
     assert great_walk["hut"] == everything["hut"]
 
 
+@pytest.mark.needs_data
 def test_grades_are_or_within_the_section(client):
     easiest = counts_by_type(client, grade="Easiest")["track"]
     expert = counts_by_type(client, grade="Expert")["track"]
@@ -379,6 +402,7 @@ def test_grades_are_or_within_the_section(client):
     assert max(easiest, expert) < both <= easiest + expert
 
 
+@pytest.mark.needs_data
 def test_a_track_with_two_grades_matches_each(client):
     # 'Advanced, Expert' tracks are found by Advanced and by Expert
     advanced = {m["id"] for m in get_markers(client, bbox=ALL_NZ, grade="Advanced")}
@@ -386,12 +410,14 @@ def test_a_track_with_two_grades_matches_each(client):
     assert advanced & expert
 
 
+@pytest.mark.needs_data
 def test_sections_are_and_between(client):
     grade_only = counts_by_type(client, grade="Easy")["track"]
     with_time = counts_by_type(client, grade="Easy", time_max_minutes=60)["track"]
     assert 0 < with_time < grade_only
 
 
+@pytest.mark.needs_data
 def test_length_ranges_overlap(client):
     # Urupukapuka Island tracks: 339 m to 11.6 km (short loops + the whole island)
     # are found under 1 km, and over 10 km, as both overlap its range
@@ -404,6 +430,7 @@ def test_length_ranges_overlap(client):
     assert not found(length_min_km=20)
 
 
+@pytest.mark.needs_data
 def test_a_filter_max_is_not_included(client, db):
     # "Under 1 hr" is less than 60 min: a track of exactly 1 hr is in "1-3 hr" only
     track_id = db.execute(
@@ -418,6 +445,7 @@ def test_a_filter_max_is_not_included(client, db):
     assert track_id in ids(time_min_minutes=60, time_max_minutes=180)
 
 
+@pytest.mark.needs_data
 def test_tracks_without_a_time_show_only_when_time_is_off(client, db):
     no_time = db.execute(
         "SELECT id FROM trail_tracks WHERE time_min_minutes IS NULL LIMIT 1"
@@ -429,6 +457,7 @@ def test_tracks_without_a_time_show_only_when_time_is_off(client, db):
     assert no_time in every and no_time not in timed
 
 
+@pytest.mark.needs_data
 def test_filters_work_in_a_circle_too(client):
     everything = get_items(client, radius_km=20, **WHAKAPAPA)
     easy = get_items(client, radius_km=20, grade="Easy", page_size=100, **WHAKAPAPA)

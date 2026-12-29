@@ -18,6 +18,7 @@ from app.comments.router import router as comments_router
 from app.core.cache import cache_headers
 from app.core.config import settings
 from app.core.db import DbSession, engine
+from app.history.router import router as history_router
 from app.marks.router import counts_router
 from app.marks.router import router as marks_router
 from app.schools.router import router as schools_router
@@ -60,6 +61,7 @@ app.include_router(auth_router)
 app.include_router(marks_router)
 app.include_router(counts_router)
 app.include_router(comments_router)
+app.include_router(history_router)
 app.include_router(schools_router)
 app.include_router(search_router)
 app.include_router(trails_router)

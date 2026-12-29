@@ -46,6 +46,7 @@ def fresh_hut(conn, n: int) -> str:
     ).fetchone()[0]
 
 
+@pytest.mark.needs_data
 def test_write_read_edit_delete(conn, client):
     key = fresh_hut(conn, 1)
     alice = signed_in("alice", "Alice K")
@@ -72,6 +73,7 @@ def test_write_read_edit_delete(conn, client):
     assert alice.delete(f"{COMMENTS}/{comment['id']}").status_code == 404
 
 
+@pytest.mark.needs_data
 def test_saving_the_same_text_is_not_an_edit(conn):
     alice = signed_in("same")
     c = alice.post(item_url(fresh_hut(conn, 2)), json={"body": "Hello"}).json()
@@ -79,6 +81,7 @@ def test_saving_the_same_text_is_not_an_edit(conn):
     assert again["edited_at"] is None
 
 
+@pytest.mark.needs_data
 def test_only_the_author_can_change_a_comment(conn):
     alice, bob = signed_in("own-alice"), signed_in("own-bob")
     c = alice.post(item_url(fresh_hut(conn, 3)), json={"body": "Mine"}).json()
@@ -87,6 +90,7 @@ def test_only_the_author_can_change_a_comment(conn):
     assert alice.get(item_url(fresh_hut(conn, 3))).json()["comments"][0]["body"] == "Mine"
 
 
+@pytest.mark.needs_data
 def test_signed_out_can_read_but_not_write(conn, client):
     key = fresh_hut(conn, 4)
     assert client.get(item_url(key)).status_code == 200
@@ -96,6 +100,7 @@ def test_signed_out_can_read_but_not_write(conn, client):
     assert browser.delete(f"{COMMENTS}/1").status_code == 401
 
 
+@pytest.mark.needs_data
 def test_pages_newest_first_without_gaps(conn, client, monkeypatch):
     monkeypatch.setattr(comments_router, "RATE_LIMIT", 100)
     key = fresh_hut(conn, 5)
@@ -111,6 +116,7 @@ def test_pages_newest_first_without_gaps(conn, client, monkeypatch):
     assert seen == ids[::-1]
 
 
+@pytest.mark.needs_data
 def test_comment_counts_with_likes(conn, client):
     key = fresh_hut(conn, 6)
     alice, bob = signed_in("count-alice"), signed_in("count-bob")
@@ -124,6 +130,7 @@ def test_comment_counts_with_likes(conn, client):
     assert client.get(COUNTS, params={"items": [f"hut:{key}"]}).json()[0]["comments"] == 1
 
 
+@pytest.mark.needs_data
 def test_spam_limit(conn):
     alice = signed_in("spam")
     key = fresh_hut(conn, 7)
@@ -136,11 +143,13 @@ def test_spam_limit(conn):
     "body",
     [{"body": ""}, {"body": "   \n  "}, {"body": "x" * 1001}, {}, {"body": 5}],
 )
+@pytest.mark.needs_data
 def test_bad_text_is_refused(conn, body):
     alice = signed_in("bad-text")
     assert alice.post(item_url(fresh_hut(conn, 8)), json=body).status_code == 422
 
 
+@pytest.mark.needs_data
 def test_1000_characters_is_fine(conn):
     alice = signed_in("long")
     r = alice.post(item_url(fresh_hut(conn, 9)), json={"body": "é" * 1000})
@@ -163,6 +172,7 @@ def test_bad_or_unknown_items(method, path, status):
     assert getattr(alice, method)(f"{COMMENTS}/{path}", **kwargs).status_code == status
 
 
+@pytest.mark.needs_data
 def test_html_is_kept_as_plain_text(conn, client):
     """Stored and returned as typed: the frontend shows it as text, so it never runs."""
     alice = signed_in("html")
@@ -171,6 +181,7 @@ def test_html_is_kept_as_plain_text(conn, client):
     assert client.get(item_url(key)).json()["comments"][0]["body"] == "<script>alert(1)</script>"
 
 
+@pytest.mark.needs_data
 def test_deleting_the_account_deletes_its_comments(conn, client):
     alice = signed_in("gone")
     key = fresh_hut(conn, 11)
@@ -179,5 +190,6 @@ def test_deleting_the_account_deletes_its_comments(conn, client):
     assert client.get(item_url(key)).json()["comments"] == []
 
 
+@pytest.mark.needs_data
 def test_comments_are_never_cached(conn, client):
     assert client.get(item_url(fresh_hut(conn, 12))).headers["cache-control"] == "no-store"
