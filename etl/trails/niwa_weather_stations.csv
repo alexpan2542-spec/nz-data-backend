@@ -1,0 +1,255 @@
+category_id,name,url,type,gazetteer_name_id,gazetteer_name,match_method,match_score
+77,Angelus Hut,https://widgets.niwa.co.nz/summaries/park/47/6/white,park,117,Angelus Peak,exact,100
+77,Aoraki/Mt Cook VC,https://widgets.niwa.co.nz/summaries/park/5/6/white,park,7297,Aoraki/Mount Cook,exact,100
+77,Arete Hut,https://widgets.niwa.co.nz/summaries/park/4/6/white,park,15680,Arete,exact,100
+77,Arthurs Pass,https://widgets.niwa.co.nz/summaries/park/52/6/white,park,49666,Arthur Pass,exact,100
+77,Avalanche Peak,https://widgets.niwa.co.nz/summaries/park/29/6/white,park,15856,Avalanche Peak,exact,100
+77,Bark Bay Hut,https://widgets.niwa.co.nz/summaries/park/37/6/white,park,16176,Bark Bay,exact,100
+77,Ben Lomond Summit,https://widgets.niwa.co.nz/summaries/park/61/6/white,park,16401,Ben Lomond,exact,100
+77,Brewster Hut,https://widgets.niwa.co.nz/summaries/park/26/6/white,park,17271,Brewster Creek,fuzzy,90
+77,Cape Reinga,https://widgets.niwa.co.nz/summaries/park/51/6/white,park,17968,Cape Reinga,exact,100
+77,Carrington Hut,https://widgets.niwa.co.nz/summaries/park/7/6/white,park,18053,Carrington,exact,100
+77,Carroll Hut,https://widgets.niwa.co.nz/summaries/park/8/6/white,park,29508,McCarrolls Gap,fuzzy,90
+77,Cascade Saddle,https://widgets.niwa.co.nz/summaries/park/3/6/white,park,18099,Cascade Saddle,exact,100
+77,Cathedral Cove,https://widgets.niwa.co.nz/summaries/park/81/6/white,park,824,Cathedral Cove,exact,100
+77,Christopher Hut,https://widgets.niwa.co.nz/summaries/park/59/6/white,park,900,Christopher Col,fuzzy,95
+77,Corner Creek,https://widgets.niwa.co.nz/summaries/park/78/6/white,park,1019,Corner Creek,exact,100
+77,Devilskin Saddle,https://widgets.niwa.co.nz/summaries/park/65/6/white,park,19578,Devilskin Saddle,exact,100
+77,Double Cone,https://widgets.niwa.co.nz/summaries/park/67/6/white,park,19819,Double Cone,exact,100
+77,Franz Josef Glacier,https://widgets.niwa.co.nz/summaries/park/49/6/white,park,49823,Franz Josef Glacier,exact,100
+77,Ghost Lake Hut,https://widgets.niwa.co.nz/summaries/park/70/6/white,park,55316,Alpine Lake,fuzzy,90
+77,Giant Café,https://widgets.niwa.co.nz/summaries/park/74/6/white,park,59262,Ant,fuzzy,90
+77,Harris Saddle,https://widgets.niwa.co.nz/summaries/park/30/6/white,park,55259,Harris Saddle,exact,100
+77,Huxley Forks Hut,https://widgets.niwa.co.nz/summaries/park/71/6/white,park,23448,Huxley River North Branch,fuzzy,85.5
+77,Ida Railway Hut,https://widgets.niwa.co.nz/summaries/park/60/6/white,park,42,Ahuriri Railway Station,fuzzy,85.5
+77,John Coull Hut,https://widgets.niwa.co.nz/summaries/park/14/6/white,park,12145,Cape John Rodgers,fuzzy,85.5
+77,Karangahake Gorge,https://widgets.niwa.co.nz/summaries/park/76/6/white,park,24613,Karangahake Gorge,exact,100
+77,Kaweka J Summit,https://widgets.niwa.co.nz/summaries/park/63/6/white,park,24864,Kaweka,fuzzy,95
+77,Kime Hut,https://widgets.niwa.co.nz/summaries/park/17/6/white,park,11209,Kieffer Knoll,low_confidence,77.14285714285715
+77,Knoll Ridge Café,https://widgets.niwa.co.nz/summaries/park/73/6/white,park,59291,Knoll,fuzzy,90
+77,Luxmore Hut,https://widgets.niwa.co.nz/summaries/park/20/6/white,park,25971,Lake Luxmore,fuzzy,90
+77,McKinnon Pass,https://widgets.niwa.co.nz/summaries/park/24/6/white,park,27076,Mackinnon Pass,fuzzy,96.2962962962963
+77,Milford Sound,https://widgets.niwa.co.nz/summaries/park/1/6/white,park,29816,Milford Sound,exact,100
+77,Moonlight Tops Hut,https://widgets.niwa.co.nz/summaries/park/2/6/white,park,30227,Moonlight,fuzzy,90
+77,Mount Owen,https://widgets.niwa.co.nz/summaries/park/6/6/white,park,31524,Mount Owen,exact,100
+77,Mt Arrowsmith,https://widgets.niwa.co.nz/summaries/park/54/6/white,park,30686,Mount Arrowsmith,exact,100
+77,Mt Arthur,https://widgets.niwa.co.nz/summaries/park/21/6/white,park,3643,Mount Arthur,exact,100
+77,Mt Aspiring/Tititea,https://widgets.niwa.co.nz/summaries/park/19/6/white,park,7301,Mount Aspiring/Tititea,exact,100
+77,Mt Cheeseman,https://widgets.niwa.co.nz/summaries/park/69/6/white,park,3667,Mount Cheeseman,exact,100
+77,Mt Heale Hut,https://widgets.niwa.co.nz/summaries/park/57/6/white,park,31158,Mount Heale,exact,100
+77,Mt Oxford,https://widgets.niwa.co.nz/summaries/park/53/6/white,park,3792,Mount Oxford,exact,100
+77,Mt Pirongia,https://widgets.niwa.co.nz/summaries/park/66/6/white,park,31310,Mount Lodge,fuzzy,90
+77,Mt Pureora,https://widgets.niwa.co.nz/summaries/park/43/6/white,park,31310,Mount Lodge,fuzzy,90
+77,Mt Richmond,https://widgets.niwa.co.nz/summaries/park/11/6/white,park,31627,Mount Richmond,exact,100
+77,Mt Tapuae-o-Uenuku,https://widgets.niwa.co.nz/summaries/park/64/6/white,park,5780,Tapuae-o-Uenuku,fuzzy,95
+77,Mueller Hut,https://widgets.niwa.co.nz/summaries/park/44/6/white,park,31975,Mueller Peak,exact,100
+77,North Taranaki VC,https://widgets.niwa.co.nz/summaries/park/41/6/white,park,32859,North Taranaki Bight,fuzzy,95
+77,Okaka Lodge,https://widgets.niwa.co.nz/summaries/park/42/6/white,park,33257,Okaka,exact,100
+77,Panekire Hut,https://widgets.niwa.co.nz/summaries/park/13/6/white,park,35178,Panekiri Bluff,fuzzy,84
+77,Perry Saddle,https://widgets.niwa.co.nz/summaries/park/46/6/white,park,35924,Perry Saddle,exact,100
+77,Pinnacles Hut,https://widgets.niwa.co.nz/summaries/park/23/6/white,park,13960,Pinnacles,exact,100
+77,Pioneer Hut,https://widgets.niwa.co.nz/summaries/park/72/6/white,park,36157,Pioneer Peak,exact,100
+77,Port William Hut,https://widgets.niwa.co.nz/summaries/park/31/6/white,park,55320,Port William,exact,100
+77,Pouakai Hut,https://widgets.niwa.co.nz/summaries/park/10/6/white,park,36657,Pouakai,exact,100
+77,Poukirikiri/Travers,https://widgets.niwa.co.nz/summaries/park/35/6/white,park,54608,Poukirikiri / Travers Saddle,fuzzy,95
+77,Powell Hut,https://widgets.niwa.co.nz/summaries/park/16/6/white,park,4746,Powell Bay,fuzzy,90
+77,Punakaiki VC,https://widgets.niwa.co.nz/summaries/park/48/6/white,park,37378,Punakaiki,exact,100
+77,Rangiwahia Hut,https://widgets.niwa.co.nz/summaries/park/56/6/white,park,38011,Rangiwahia,exact,100
+77,Rotoiti/Nelson Lk VC,https://widgets.niwa.co.nz/summaries/park/32/6/white,park,55316,Alpine Lake,fuzzy,90
+77,Roys Peak,https://widgets.niwa.co.nz/summaries/park/58/6/white,park,38982,Roys Peak,exact,100
+77,Siberia Hut,https://widgets.niwa.co.nz/summaries/park/36/6/white,park,39923,Siberia,exact,100
+77,Smoke-ho,https://widgets.niwa.co.nz/summaries/park/18/6/white,park,40146,Smoke-ho Creek,fuzzy,90
+77,Stag Saddle,https://widgets.niwa.co.nz/summaries/park/27/6/white,park,5544,Stag Saddle,exact,100
+77,Summit Taranaki Maunga,https://widgets.niwa.co.nz/summaries/park/45/6/white,park,58420,Taranaki Maunga,exact,100
+77,Sunrise Hut,https://widgets.niwa.co.nz/summaries/park/12/6/white,park,5642,Sunrise Peak,exact,100
+77,Tasman Saddle Hut,https://widgets.niwa.co.nz/summaries/park/9/6/white,park,41755,Tasman Saddle,exact,100
+77,Tongariro Alpine Crossing,https://widgets.niwa.co.nz/summaries/park/80/6/white,park,44423,Tongariro,exact,100
+77,Tongariro VC,https://widgets.niwa.co.nz/summaries/park/40/6/white,park,44423,Tongariro,exact,100
+77,Turere Lodge,https://widgets.niwa.co.nz/summaries/park/38/6/white,park,57104,Oturere,fuzzy,92.3076923076923
+77,Upper Tama Lake,https://widgets.niwa.co.nz/summaries/park/15/6/white,park,55316,Alpine Lake,fuzzy,90
+77,Waiau Pass,https://widgets.niwa.co.nz/summaries/park/25/6/white,park,45554,Waiau Pass,exact,100
+77,Waipakihi Hut,https://widgets.niwa.co.nz/summaries/park/22/6/white,park,2878,Little Waipakihi Stream,fuzzy,90
+77,Wairere Falls,https://widgets.niwa.co.nz/summaries/park/77/6/white,park,46848,Wairere Falls,exact,100
+77,Waitawheta Hut,https://widgets.niwa.co.nz/summaries/park/62/6/white,park,47122,Waitawheta,exact,100
+77,Waitewaewae Hut,https://widgets.niwa.co.nz/summaries/park/34/6/white,park,47167,Waitewaewae,exact,100
+77,Waitonga Falls,https://widgets.niwa.co.nz/summaries/park/28/6/white,park,47222,Waitonga Falls,exact,100
+77,Welcome Flat Hut,https://widgets.niwa.co.nz/summaries/park/68/6/white,park,47657,Welcome Flat,exact,100
+77,Wilmot Pass,https://widgets.niwa.co.nz/summaries/park/39/6/white,park,48674,Wilmot Pass,exact,100
+77,Woolshed Creek Hut,https://widgets.niwa.co.nz/summaries/park/55/6/white,park,48860,Woolshed Creek,exact,100
+177,Akaroa Ews,https://widgets.niwa.co.nz/summaries/nz/55858492/6/white,national,15237,Akaroa,exact,100
+177,Ākitio,https://widgets.niwa.co.nz/summaries/nz/42910367/6/white,national,15253,Ākitio,exact,100
+177,Albert Burn,https://widgets.niwa.co.nz/summaries/nz/42910368/6/white,national,15267,Albert Burn,exact,100
+177,Alexandra,https://widgets.niwa.co.nz/summaries/nz/42910370/6/white,national,59842,Alexandra,exact,100
+177,Aoraki Mount Cook,https://widgets.niwa.co.nz/summaries/nz/42910583/6/white,national,7297,Aoraki/Mount Cook,exact,100
+177,Appleby,https://widgets.niwa.co.nz/summaries/nz/42910372/6/white,national,15559,Appleby,exact,100
+177,Arapito,https://widgets.niwa.co.nz/summaries/nz/42910373/6/white,national,15609,Arapito,exact,100
+177,Arrowsmith Range,https://widgets.niwa.co.nz/summaries/nz/55858516/6/white,national,15750,Arrowsmith Range,exact,100
+177,Arthurs Pass,https://widgets.niwa.co.nz/summaries/nz/42910375/6/white,national,49666,Arthur Pass,exact,100
+177,Auckland,https://widgets.niwa.co.nz/summaries/nz/229675319/6/white,national,15829,Auckland,exact,100
+177,Auckland (Airport),https://widgets.niwa.co.nz/summaries/nz/42910380/6/white,national,15829,Auckland,fuzzy,90
+177,Auckland (Māngere),https://widgets.niwa.co.nz/summaries/nz/634959177/6/white,national,15829,Auckland,fuzzy,90
+177,Auckland (Nth Shore),https://widgets.niwa.co.nz/summaries/nz/55858493/6/white,national,15829,Auckland,fuzzy,90
+177,Awakino,https://widgets.niwa.co.nz/summaries/nz/42910383/6/white,national,15917,Awakino,exact,100
+177,Balclutha,https://widgets.niwa.co.nz/summaries/nz/42910385/6/white,national,16087,Balclutha,exact,100
+177,Baring Head,https://widgets.niwa.co.nz/summaries/nz/113776245/6/white,national,55292,Baring Head,exact,100
+177,Blenheim,https://widgets.niwa.co.nz/summaries/nz/42910399/6/white,national,16826,Blenheim,exact,100
+177,Brothers Island,https://widgets.niwa.co.nz/summaries/nz/55858444/6/white,national,17371,Brothers Peak,fuzzy,90
+177,Cape Campbell,https://widgets.niwa.co.nz/summaries/nz/55858446/6/white,national,17946,Cape Campbell,exact,100
+177,Cape Reinga,https://widgets.niwa.co.nz/summaries/nz/55858447/6/white,national,17968,Cape Reinga,exact,100
+177,Castle Mount,https://widgets.niwa.co.nz/summaries/nz/1259275826/6/white,national,18140,Castle Mount,exact,100
+177,Castlepoint,https://widgets.niwa.co.nz/summaries/nz/55858448/6/white,national,59422,Castlepoint,exact,100
+177,Chatham Islands,https://widgets.niwa.co.nz/summaries/nz/55858449/6/white,national,55352,Chatham Islands,exact,100
+177,Chertsey,https://widgets.niwa.co.nz/summaries/nz/55858494/6/white,national,18398,Chertsey,exact,100
+177,Cheviot,https://widgets.niwa.co.nz/summaries/nz/42910428/6/white,national,883,Cheviot,exact,100
+177,Christchurch,https://widgets.niwa.co.nz/summaries/nz/42910430/6/white,national,18448,Christchurch,exact,100
+177,Christchurch (Airport),https://widgets.niwa.co.nz/summaries/nz/55858450/6/white,national,18448,Christchurch,fuzzy,90
+177,Clyde,https://widgets.niwa.co.nz/summaries/nz/44514131/6/white,national,18627,Clyde,exact,100
+177,Crail Bay,https://widgets.niwa.co.nz/summaries/nz/42910637/6/white,national,19074,Crail Bay,exact,100
+177,Cromwell,https://widgets.niwa.co.nz/summaries/nz/42910437/6/white,national,19129,Cromwell,exact,100
+177,Dannevirke,https://widgets.niwa.co.nz/summaries/nz/42910442/6/white,national,19302,Dannevirke,exact,100
+177,Darfield,https://widgets.niwa.co.nz/summaries/nz/42910445/6/white,national,1111,Darfield,exact,100
+177,Dargaville,https://widgets.niwa.co.nz/summaries/nz/42910446/6/white,national,19320,Dargaville,exact,100
+177,Diamond Harbour,https://widgets.niwa.co.nz/summaries/nz/229675251/6/white,national,19597,Diamond Harbour,exact,100
+177,Dunedin,https://widgets.niwa.co.nz/summaries/nz/42910454/6/white,national,20040,Dunedin,exact,100
+177,Dunedin (Airport),https://widgets.niwa.co.nz/summaries/nz/55858451/6/white,national,20040,Dunedin,fuzzy,90
+177,Eglinton Flats,https://widgets.niwa.co.nz/summaries/nz/55858495/6/white,national,1358,Eglinton Flat,fuzzy,96.2962962962963
+177,Farewell Spit,https://widgets.niwa.co.nz/summaries/nz/55858453/6/white,national,20566,Farewell Spit,exact,100
+177,Franz Josef,https://widgets.niwa.co.nz/summaries/nz/42910466/6/white,national,49823,Franz Josef Glacier,fuzzy,90
+177,Gisborne,https://widgets.niwa.co.nz/summaries/nz/42910471/6/white,national,21352,Gisborne,exact,100
+177,Greymouth,https://widgets.niwa.co.nz/summaries/nz/42910483/6/white,national,21901,Greymouth,exact,100
+177,Haast,https://widgets.niwa.co.nz/summaries/nz/55858455/6/white,national,1829,Haast,exact,100
+177,Hakataramea Valley,https://widgets.niwa.co.nz/summaries/nz/55858496/6/white,national,15572,Ara,fuzzy,90
+177,Hamilton,https://widgets.niwa.co.nz/summaries/nz/42910667/6/white,national,22109,Hamilton Peak,exact,100
+177,Hamilton (Airport),https://widgets.niwa.co.nz/summaries/nz/55858456/6/white,national,22109,Hamilton Peak,fuzzy,90
+177,Hanmer Forest,https://widgets.niwa.co.nz/summaries/nz/42910489/6/white,national,20915,Forest Peak,fuzzy,90
+177,Hastings,https://widgets.niwa.co.nz/summaries/nz/42910777/6/white,national,22316,Hastings,exact,100
+177,Hāwera,https://widgets.niwa.co.nz/summaries/nz/55858457/6/white,national,59837,Hawera,exact,100
+177,Hicks Bay,https://widgets.niwa.co.nz/summaries/nz/55858458/6/white,national,22670,Hicks Bay,exact,100
+177,Hokitika,https://widgets.niwa.co.nz/summaries/nz/229675279/6/white,national,61042,Hokitika,exact,100
+177,Invercargill,https://widgets.niwa.co.nz/summaries/nz/42910510/6/white,national,23532,Invercargill,exact,100
+177,Ivory Glacier,https://widgets.niwa.co.nz/summaries/nz/55858497/6/white,national,23649,Ivory Glacier,exact,100
+177,Kaikohe,https://widgets.niwa.co.nz/summaries/nz/55858461/6/white,national,24100,Kaikohe,exact,100
+177,Kaikōura,https://widgets.niwa.co.nz/summaries/nz/221149754/6/white,national,24118,Kaikōura,exact,100
+177,Kaikōura Peninsula,https://widgets.niwa.co.nz/summaries/nz/55858462/6/white,national,24123,Kaikōura Peninsula,exact,100
+177,Kaitaia,https://widgets.niwa.co.nz/summaries/nz/42910519/6/white,national,24243,Kaitaia,exact,100
+177,Kaitaia (Airport),https://widgets.niwa.co.nz/summaries/nz/42910518/6/white,national,58740,Kai,fuzzy,90
+177,Karapiro,https://widgets.niwa.co.nz/summaries/nz/42910535/6/white,national,24625,Karapiro,exact,100
+177,Kerikeri,https://widgets.niwa.co.nz/summaries/nz/42910532/6/white,national,24972,Kerikeri,exact,100
+177,Kumeū,https://widgets.niwa.co.nz/summaries/nz/44514134/6/white,national,25673,Kumeū,exact,100
+177,Lake Brunner,https://widgets.niwa.co.nz/summaries/nz/55858510/6/white,national,55316,Alpine Lake,fuzzy,90
+177,Lake Manapouri,https://widgets.niwa.co.nz/summaries/nz/42910554/6/white,national,25982,Lake Manapouri,exact,100
+177,Lake Moeraki,https://widgets.niwa.co.nz/summaries/nz/42910536/6/white,national,26026,Lake Moeraki,exact,100
+177,Lake Orbell,https://widgets.niwa.co.nz/summaries/nz/55858513/6/white,national,4243,Lake Orbell,exact,100
+177,Lake Tekapo,https://widgets.niwa.co.nz/summaries/nz/42910538/6/white,national,26242,Lake Tekapo,exact,100
+177,Lauder,https://widgets.niwa.co.nz/summaries/nz/42910539/6/white,national,26367,Lauder,exact,100
+177,Le Bons Bay,https://widgets.niwa.co.nz/summaries/nz/55858463/6/white,national,26392,Le Bons Bay,exact,100
+177,Leigh,https://widgets.niwa.co.nz/summaries/nz/42910543/6/white,national,26449,Leigh,exact,100
+177,Levin,https://widgets.niwa.co.nz/summaries/nz/467088945/6/white,national,26477,Levin,exact,100
+177,Lincoln,https://widgets.niwa.co.nz/summaries/nz/42910546/6/white,national,26538,Lincoln,exact,100
+177,Lismore,https://widgets.niwa.co.nz/summaries/nz/55858499/6/white,national,26578,Lismore,exact,100
+177,Lowther,https://widgets.niwa.co.nz/summaries/nz/229675246/6/white,national,26964,Lowther,exact,100
+177,Lumsden,https://widgets.niwa.co.nz/summaries/nz/55858465/6/white,national,26990,Lumsden,exact,100
+177,Māhia Peninsula,https://widgets.niwa.co.nz/summaries/nz/55858466/6/white,national,27167,Māhia Peninsula,exact,100
+177,Manaia,https://widgets.niwa.co.nz/summaries/nz/649156448/6/white,national,56400,Manaia,exact,100
+177,Martinborough,https://widgets.niwa.co.nz/summaries/nz/42910560/6/white,national,28963,Martinborough,exact,100
+177,Masterton,https://widgets.niwa.co.nz/summaries/nz/229675272/6/white,national,29028,Masterton,exact,100
+177,Matamata,https://widgets.niwa.co.nz/summaries/nz/42910563/6/white,national,60289,Matamata,exact,100
+177,Maungatapere,https://widgets.niwa.co.nz/summaries/nz/44514133/6/white,national,29408,Maungatapere,exact,100
+177,Mayfield,https://widgets.niwa.co.nz/summaries/nz/589905174/6/white,national,29481,Mayfield,exact,100
+177,Medbury,https://widgets.niwa.co.nz/summaries/nz/229675278/6/white,national,29655,Medbury,exact,100
+177,Methven,https://widgets.niwa.co.nz/summaries/nz/55858503/6/white,national,29725,Methven,exact,100
+177,Middlemarch,https://widgets.niwa.co.nz/summaries/nz/42910567/6/white,national,29782,Middlemarch,exact,100
+177,Milford Sound,https://widgets.niwa.co.nz/summaries/nz/229675300/6/white,national,29816,Milford Sound,exact,100
+177,Mokohinau,https://widgets.niwa.co.nz/summaries/nz/55858467/6/white,national,22793,Hinau,fuzzy,90
+177,Mōtū,https://widgets.niwa.co.nz/summaries/nz/42910578/6/white,national,30347,Mōtū,exact,100
+177,Motueka,https://widgets.niwa.co.nz/summaries/nz/42910580/6/white,national,30366,Motueka,exact,100
+177,Mount Larkins,https://widgets.niwa.co.nz/summaries/nz/1259275824/6/white,national,31294,Mount Larkins,exact,100
+177,Mount Philistine,https://widgets.niwa.co.nz/summaries/nz/55858505/6/white,national,31570,Mount Philistine,exact,100
+177,Mount Potts,https://widgets.niwa.co.nz/summaries/nz/55858506/6/white,national,31593,Mount Potts,exact,100
+177,Mount Ruapehu - Chateau,https://widgets.niwa.co.nz/summaries/nz/42910585/6/white,national,15812,Atea,fuzzy,90
+177,Mueller Hut,https://widgets.niwa.co.nz/summaries/nz/55858507/6/white,national,31975,Mueller Peak,exact,100
+177,Murchison Mtns,https://widgets.niwa.co.nz/summaries/nz/55858508/6/white,national,3880,Murchison,fuzzy,90
+177,Napier,https://widgets.niwa.co.nz/summaries/nz/695808279/6/white,national,32121,Napier,exact,100
+177,Napier (Airport),https://widgets.niwa.co.nz/summaries/nz/55858468/6/white,national,32121,Napier,fuzzy,90
+177,Nelson,https://widgets.niwa.co.nz/summaries/nz/55858469/6/white,national,32186,Nelson,exact,100
+177,Nelson Lakes,https://widgets.niwa.co.nz/summaries/nz/55858501/6/white,national,55316,Alpine Lake,fuzzy,90
+177,New Plymouth,https://widgets.niwa.co.nz/summaries/nz/55858470/6/white,national,32238,New Plymouth,exact,100
+177,Ngawi,https://widgets.niwa.co.nz/summaries/nz/55858471/6/white,national,32608,Ngawi,exact,100
+177,Nugget Point,https://widgets.niwa.co.nz/summaries/nz/55858472/6/white,national,32894,Nugget Point,exact,100
+177,Ōamaru,https://widgets.niwa.co.nz/summaries/nz/229675259/6/white,national,10574,Oamaru Peak,exact,100
+177,Ohakune,https://widgets.niwa.co.nz/summaries/nz/42910613/6/white,national,33007,Ohakune,exact,100
+177,Ohoka,https://widgets.niwa.co.nz/summaries/nz/666358550/6/white,national,33150,Ohoka,exact,100
+177,Ōkārito,https://widgets.niwa.co.nz/summaries/nz/42910614/6/white,national,55371,Okarito,exact,100
+177,Ōmarama,https://widgets.niwa.co.nz/summaries/nz/55858482/6/white,national,33562,Omarama,exact,100
+177,Ōpōtiki,https://widgets.niwa.co.nz/summaries/nz/42910619/6/white,national,33912,Ōpōtiki,exact,100
+177,Orari Estate Ews,https://widgets.niwa.co.nz/summaries/nz/42910623/6/white,national,34037,Orari,fuzzy,90
+177,Otamatuna,"Te Mapou Hut Cws, https://widgets.niwa.co.nz/summaries/nz/55858509/6/white",national,34317,Otama,fuzzy,90
+177,Paengaroa,https://widgets.niwa.co.nz/summaries/nz/42910627/6/white,national,34914,Paengaroa,exact,100
+177,Paeroa,https://widgets.niwa.co.nz/summaries/nz/55858473/6/white,national,34935,Paeroa,exact,100
+177,Pahiatua,https://widgets.niwa.co.nz/summaries/nz/42910629/6/white,national,34990,Pahiatua,exact,100
+177,Palmerston North,https://widgets.niwa.co.nz/summaries/nz/42910633/6/white,national,35161,Palmerston North,exact,100
+177,Palmerston Nth (Airport),https://widgets.niwa.co.nz/summaries/nz/55858474/6/white,national,61897,North,fuzzy,90
+177,Papahaua,https://widgets.niwa.co.nz/summaries/nz/77786937/6/white,national,35220,Papahaua,exact,100
+177,Paraparaumu,https://widgets.niwa.co.nz/summaries/nz/42910635/6/white,national,35448,Paraparaumu,exact,100
+177,Pipiroa,https://widgets.niwa.co.nz/summaries/nz/46511096/6/white,national,36184,Pipiroa,exact,100
+177,Pukekohe,https://widgets.niwa.co.nz/summaries/nz/42910646/6/white,national,37040,Pukekohe,exact,100
+177,Pureora Forest,https://widgets.niwa.co.nz/summaries/nz/55858511/6/white,national,55022,Pureora Forest,exact,100
+177,Purerua Peninsula,https://widgets.niwa.co.nz/summaries/nz/55858476/6/white,national,37495,Purerua Peninsula,exact,100
+177,Puysegur Point,https://widgets.niwa.co.nz/summaries/nz/55858477/6/white,national,37575,Puysegur Point,exact,100
+177,Queenstown,https://widgets.niwa.co.nz/summaries/nz/229675343/6/white,national,37643,Queenstown,exact,100
+177,Queenstown (Airport),https://widgets.niwa.co.nz/summaries/nz/55858478/6/white,national,37643,Queenstown,fuzzy,90
+177,Ranfurly,https://widgets.niwa.co.nz/summaries/nz/42910653/6/white,national,37870,Ranfurly,exact,100
+177,Rangiora,https://widgets.niwa.co.nz/summaries/nz/42910654/6/white,national,37922,Rangiora,exact,100
+177,Reefton,https://widgets.niwa.co.nz/summaries/nz/42910659/6/white,national,38316,Reefton,exact,100
+177,Retaruke,https://widgets.niwa.co.nz/summaries/nz/55858500/6/white,national,38414,Retaruke,exact,100
+177,Richmond,https://widgets.niwa.co.nz/summaries/nz/221149758/6/white,national,38466,Richmond,exact,100
+177,Rotorua,https://widgets.niwa.co.nz/summaries/nz/229675261/6/white,national,38867,Rotorua,exact,100
+177,Secretary Island,https://widgets.niwa.co.nz/summaries/nz/55858480/6/white,national,39618,Secretary Island,exact,100
+177,South West Cape,https://widgets.niwa.co.nz/summaries/nz/55858481/6/white,national,49505,South West Cape,exact,100
+177,Stephens Is,https://widgets.niwa.co.nz/summaries/nz/42910676/6/white,national,40625,Stephens Peak,fuzzy,95
+177,Stratford,https://widgets.niwa.co.nz/summaries/nz/42910682/6/white,national,40803,Stratford,exact,100
+177,Tākaka,https://widgets.niwa.co.nz/summaries/nz/42910692/6/white,national,41276,Tākaka,exact,100
+177,Tarapounamu,https://widgets.niwa.co.nz/summaries/nz/42910698/6/white,national,41658,Tarapounamu,exact,100
+177,Taumarunui,https://widgets.niwa.co.nz/summaries/nz/229675262/6/white,national,41824,Taumarunui,exact,100
+177,Taupō,https://widgets.niwa.co.nz/summaries/nz/55858483/6/white,national,41913,Taupō,exact,100
+177,Tauranga,https://widgets.niwa.co.nz/summaries/nz/55858484/6/white,national,41931,Tauranga,exact,100
+177,Te Anau,https://widgets.niwa.co.nz/summaries/nz/221149756/6/white,national,42200,Te Anau,exact,100
+177,Te Kuiti,https://widgets.niwa.co.nz/summaries/nz/42910708/6/white,national,42642,Te Kuiti,exact,100
+177,Te Pa,https://widgets.niwa.co.nz/summaries/nz/77786936/6/white,national,42825,Te Pae,fuzzy,90.9090909090909
+177,Te Puke,https://widgets.niwa.co.nz/summaries/nz/42910710/6/white,national,42940,Te Puke,exact,100
+177,Te Puna,https://widgets.niwa.co.nz/summaries/nz/44514136/6/white,national,42946,Te Puna,exact,100
+177,Te Teko,https://widgets.niwa.co.nz/summaries/nz/44514137/6/white,national,43159,Te Teko,exact,100
+177,Timaru,https://widgets.niwa.co.nz/summaries/nz/42910716/6/white,national,44066,Timaru,exact,100
+177,Timaru (Airport),https://widgets.niwa.co.nz/summaries/nz/55858485/6/white,national,28976,Maru,fuzzy,90
+177,Tiwai Point,https://widgets.niwa.co.nz/summaries/nz/42910720/6/white,national,44227,Tiwai Point,exact,100
+177,Trounson Kauri Park,https://widgets.niwa.co.nz/summaries/nz/55858514/6/white,national,55023,Trounson Kauri Park,exact,100
+177,Tūrangi,https://widgets.niwa.co.nz/summaries/nz/42910727/6/white,national,6469,Tūrangi,exact,100
+177,Tutira,https://widgets.niwa.co.nz/summaries/nz/55858515/6/white,national,45031,Tūtira,exact,100
+177,Upper Hutt,https://widgets.niwa.co.nz/summaries/nz/150423400/6/white,national,45237,Upper Hutt,exact,100
+177,Waiau,https://widgets.niwa.co.nz/summaries/nz/55858517/6/white,national,56301,Waiau,exact,100
+177,Waikeria,https://widgets.niwa.co.nz/summaries/nz/808070017/6/white,national,45944,Waikeria,exact,100
+177,Waimate,https://widgets.niwa.co.nz/summaries/nz/55858518/6/white,national,46185,Waimate,exact,100
+177,Waiouru,https://widgets.niwa.co.nz/summaries/nz/229675280/6/white,national,46475,Waiouru,exact,100
+177,Waipara,https://widgets.niwa.co.nz/summaries/nz/42910743/6/white,national,46586,Waipara,exact,100
+177,Waipara River,https://widgets.niwa.co.nz/summaries/nz/55858519/6/white,national,46587,Waipara River,exact,100
+177,Waipawa,https://widgets.niwa.co.nz/summaries/nz/42910744/6/white,national,46637,Waipawa,exact,100
+177,Wairau Valley,https://widgets.niwa.co.nz/summaries/nz/55858520/6/white,national,46817,Wairau Valley,exact,100
+177,Wairoa,https://widgets.niwa.co.nz/summaries/nz/42910747/6/white,national,46888,Wairoa,exact,100
+177,Waitutu River,https://widgets.niwa.co.nz/summaries/nz/55858521/6/white,national,47272,Waitutu River,exact,100
+177,Wānaka,https://widgets.niwa.co.nz/summaries/nz/229675277/6/white,national,6876,Wānaka,exact,100
+177,Warkworth,https://widgets.niwa.co.nz/summaries/nz/42910761/6/white,national,47467,Warkworth,exact,100
+177,Wellington,https://widgets.niwa.co.nz/summaries/nz/229675266/6/white,national,54686,Wellington,exact,100
+177,Wellington (Airport),https://widgets.niwa.co.nz/summaries/nz/55858487/6/white,national,54686,Wellington,fuzzy,90
+177,West Eyreton,https://widgets.niwa.co.nz/summaries/nz/42910769/6/white,national,47732,West Eyreton,exact,100
+177,Westport,https://widgets.niwa.co.nz/summaries/nz/229675371/6/white,national,47783,Westport,exact,100
+177,Westport (Airport),https://widgets.niwa.co.nz/summaries/nz/55858488/6/white,national,47747,West Peak,fuzzy,90
+177,Whakamārama,https://widgets.niwa.co.nz/summaries/nz/42910525/6/white,national,47855,Whakamārama,exact,100
+177,Whakatāne,https://widgets.niwa.co.nz/summaries/nz/315198180/6/white,national,47954,Whakatāne,exact,100
+177,Whanganui,https://widgets.niwa.co.nz/summaries/nz/42910760/6/white,national,48103,Whanganui,exact,100
+177,Whangaparāoa,https://widgets.niwa.co.nz/summaries/nz/55858489/6/white,national,48114,Whangaparāoa,exact,100
+177,Whangārei,https://widgets.niwa.co.nz/summaries/nz/221149757/6/white,national,48143,Whangārei,exact,100
+177,Whatawhata,https://widgets.niwa.co.nz/summaries/nz/42910783/6/white,national,48366,Whatawhata,exact,100
+177,Whenuakite,https://widgets.niwa.co.nz/summaries/nz/44514135/6/white,national,48420,Whenuakite,exact,100
+177,Whitianga,https://widgets.niwa.co.nz/summaries/nz/221149755/6/white,national,48587,Whitianga,exact,100
+177,Winchmore,https://widgets.niwa.co.nz/summaries/nz/431337275/6/white,national,48706,Winchmore,exact,100
+177,Windsor,https://widgets.niwa.co.nz/summaries/nz/42910789/6/white,national,48723,Windsor,exact,100

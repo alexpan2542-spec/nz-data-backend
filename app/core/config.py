@@ -20,6 +20,20 @@ class Settings(BaseSettings):
     cache_max_age: int = 3600
     # Print every SQL statement (useful for learning, too noisy for normal use).
     sql_echo: bool = False
+    # Show DOC photos with a non-commercial (CC BY-NC...) licence. Fine while KiwiTrail
+    # is a free portfolio app; set to false if it ever earns money (ads, payments).
+    show_non_commercial_photos: bool = True
+
+    # Sign in with Google: each app's OAuth client ID (Google Cloud Console), by app
+    # name. One client ID per app, so a token says which app it was made for (its
+    # "aud"). In .env: GOOGLE_CLIENT_IDS={"kiwitrail": "1234-abc.apps.googleusercontent.com"}
+    # Empty = sign-in is off (every token is refused).
+    google_client_ids: dict[str, str] = {}
+    # How long a sign-in lasts (the session cookie and its database row)
+    session_days: int = 30
+    # Send the session cookie over HTTPS only. Browsers treat http://localhost as
+    # secure, so this can stay on while developing.
+    session_cookie_secure: bool = True
 
     @property
     def psycopg_dsn(self) -> str:

@@ -84,6 +84,67 @@ SOURCES = {
         "licence": "CC BY 4.0",
         "url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
     },
+    # --- KiwiTrail (etl/trails/) ---
+    "doc_walking_experiences": {
+        "name": "DOC Walking Experiences",
+        "publisher": "Department of Conservation",
+        "licence": "CC BY 4.0",
+        "url": "https://doc-deptconservation.opendata.arcgis.com/",
+    },
+    "doc_tracks_eam": {
+        "name": "DOC Tracks (asset system)",
+        "publisher": "Department of Conservation",
+        "licence": "CC BY 4.0",
+        "url": "https://doc-deptconservation.opendata.arcgis.com/",
+    },
+    "doc_huts": {
+        "name": "DOC Huts",
+        "publisher": "Department of Conservation",
+        "licence": "CC BY 4.0",
+        "url": "https://doc-deptconservation.opendata.arcgis.com/",
+    },
+    "doc_campsites": {
+        "name": "DOC Campsites",
+        "publisher": "Department of Conservation",
+        "licence": "CC BY 4.0",
+        "url": "https://doc-deptconservation.opendata.arcgis.com/",
+    },
+    "linz_gazetteer": {
+        "name": "New Zealand Gazetteer (place names)",
+        "publisher": "Toitū Te Whenua Land Information New Zealand (LINZ)",
+        "licence": "CC BY 4.0",
+        "url": "https://gazetteer.linz.govt.nz/",
+    },
+    "osm_facilities": {
+        "name": "Toilets, parking, shelters, viewpoints, picnic sites and peaks",
+        "publisher": "OpenStreetMap contributors",
+        "licence": "ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+    },
+    "stats_regional_council": {
+        "name": "Regional Council 2025",
+        "publisher": "Stats NZ",
+        "licence": "CC BY 4.0",
+        "url": "https://datafinder.stats.govt.nz/",
+    },
+    "linz_dem_8m": {
+        "name": "NZ 8m Digital Elevation Model (2012)",
+        "publisher": "Toitū Te Whenua Land Information New Zealand (LINZ)",
+        "licence": "CC BY 4.0",
+        "url": "https://data.linz.govt.nz/layer/51768-nz-8m-digital-elevation-model-2012/",
+    },
+    "doc_pages": {
+        "name": "Track, hut and campsite pages (text and photo links)",
+        "publisher": "Department of Conservation",
+        "licence": "CC BY 4.0 (photos: the licence in each caption)",
+        "url": "https://www.doc.govt.nz/footer-links/copyright/",
+    },
+    "niwa_weather": {
+        "name": "Weather forecast widgets (parks and national parks)",
+        "publisher": "NIWA",
+        "licence": "NIWA terms of use",  # TODO: confirm on weather.niwa.co.nz
+        "url": "https://weather.niwa.co.nz/",
+    },
 }
 
 

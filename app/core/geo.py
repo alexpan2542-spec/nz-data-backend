@@ -26,6 +26,11 @@ def parse_bbox(
     ],
 ) -> BBox:
     """FastAPI dependency: the `bbox` query parameter as 4 checked numbers."""
+    return bbox_from_text(bbox)
+
+
+def bbox_from_text(bbox: str) -> BBox:
+    """The text minLng,minLat,maxLng,maxLat -> 4 checked numbers (422 if wrong)."""
     try:
         min_lng, min_lat, max_lng, max_lat = (float(v) for v in bbox.split(","))
     except ValueError:

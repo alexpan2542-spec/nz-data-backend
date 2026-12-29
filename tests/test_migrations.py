@@ -28,8 +28,27 @@ EXPECTED_TABLES = {
     "school_ero_judgements",
     "school_ncea_by_eqi_group",
     "school_eqi_group_ranges",
+    "trail_tracks",
+    "trail_external_photos",
+    "trail_tracks_all",
+    "trail_track_route",
+    "trail_track_3d",
+    "trail_huts",
+    "trail_campsites",
+    "trail_nz_gazetteer",
+    "trail_osm_facilities",
+    "trail_regional_boundaries",
+    "trail_weather_station",
+    "trail_search_index",
+    "trail_nz_8m_dem",
+    "trail_doc_pages",
+    "trail_doc_photos",
+    "user_accounts",
+    "user_sessions",
+    "user_item_marks",
+    "user_comments",
 }
-PREFIXES = ("meta_", "area_", "census_", "rent_", "school_", "trail_")
+PREFIXES = ("meta_", "area_", "census_", "rent_", "school_", "trail_", "user_")
 POSTGIS_TABLES = {"spatial_ref_sys"}  # created by the PostGIS extension, not by us
 
 

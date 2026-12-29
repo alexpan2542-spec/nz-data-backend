@@ -4,3 +4,5 @@ uvicorn[standard]==0.58.0
 sqlalchemy==2.1.10
 psycopg[binary]==3.3.10
 pydantic-settings==2.16.4
+# Sign in with Google: checks Google's ID tokens (signature, audience, expiry)
+google-auth==2.63.7
